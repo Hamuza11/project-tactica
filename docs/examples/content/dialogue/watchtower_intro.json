@@ -1,0 +1,20 @@
+{
+  "kind": "dialogue",
+  "id": "watchtower_intro",
+  "lines": [
+    {
+      "speaker": "Elder Mara",
+      "text": "The Hollow Watch has gone dark. Raiders hold its signal fire."
+    },
+    {
+      "speaker": "Rin",
+      "text": "Then we climb the old stair and light it again.",
+      "portrait": "portrait_rin",
+      "side": "left"
+    },
+    {
+      "speaker": "Toma",
+      "text": "Mind the archers on the east wall. I will hold the gate."
+    }
+  ]
+}

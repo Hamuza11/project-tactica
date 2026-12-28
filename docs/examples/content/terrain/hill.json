@@ -1,0 +1,8 @@
+{
+  "kind": "terrain",
+  "id": "hill",
+  "name": "Hill",
+  "move_costs": { "foot": 2, "heavy": 3, "cavalry": 3, "flyer": 1 },
+  "defense_bonus": 2,
+  "resistance_bonus": 0
+}

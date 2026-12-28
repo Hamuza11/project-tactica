@@ -1,0 +1,27 @@
+{
+  "format_version": 1,
+  "id": "title_bg",
+  "type": "image",
+  "texture": {
+    "format": "T8",
+    "width": 480,
+    "height": 272,
+    "storage_width": 512,
+    "storage_height": 512,
+    "row_bytes": 512,
+    "data_file": "texture.bin",
+    "data_bytes": 262144,
+    "swizzled": false,
+    "palette": {
+      "format": "RGBA8888",
+      "entries": 256,
+      "data_file": "palette.bin",
+      "data_bytes": 1024
+    }
+  },
+  "transparency": { "mode": "none" },
+  "frames": [
+    { "x": 0, "y": 0, "w": 480, "h": 272 }
+  ],
+  "animations": []
+}

@@ -1,0 +1,14 @@
+{
+  "kind": "unit",
+  "id": "toma",
+  "name": "Toma",
+  "class": "warden",
+  "team": "player",
+  "level": 1,
+  "experience": 0,
+  "stat_modifiers": {
+    "hp": 3
+  },
+  "inventory": ["oakwood_maul"],
+  "equipment": "oakwood_maul"
+}

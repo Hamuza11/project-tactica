@@ -1,0 +1,31 @@
+{
+  "format_version": 1,
+  "id": "demo_hero",
+  "type": "spritesheet",
+  "texture": {
+    "format": "RGBA5551",
+    "width": 96,
+    "height": 64,
+    "storage_width": 128,
+    "storage_height": 64,
+    "row_bytes": 256,
+    "data_file": "texture.bin",
+    "data_bytes": 16384,
+    "swizzled": false
+  },
+  "transparency": { "mode": "binary_alpha" },
+  "origin": { "x": 16, "y": 30 },
+  "frames": [
+    { "x": 0, "y": 0, "w": 32, "h": 32 },
+    { "x": 32, "y": 0, "w": 32, "h": 32 },
+    { "x": 64, "y": 0, "w": 32, "h": 32 },
+    { "x": 0, "y": 32, "w": 32, "h": 32 },
+    { "x": 32, "y": 32, "w": 32, "h": 32 },
+    { "x": 64, "y": 32, "w": 32, "h": 32 }
+  ],
+  "animations": [
+    { "name": "idle", "frames": [0, 1], "fps": 4, "loop": true },
+    { "name": "move", "frames": [2, 3], "fps": 8, "loop": true },
+    { "name": "attack", "frames": [4, 5], "fps": 10, "loop": false }
+  ]
+}

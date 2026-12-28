@@ -1,0 +1,29 @@
+{
+  "kind": "class",
+  "id": "archer",
+  "name": "Archer",
+  "movement_type": "foot",
+  "base_stats": {
+    "hp": 16,
+    "strength": 5,
+    "magic": 1,
+    "skill": 8,
+    "speed": 6,
+    "luck": 3,
+    "defense": 3,
+    "resistance": 2,
+    "movement": 4
+  },
+  "growths": {
+    "hp": 60,
+    "strength": 45,
+    "magic": 15,
+    "skill": 65,
+    "speed": 50,
+    "luck": 35,
+    "defense": 25,
+    "resistance": 25
+  },
+  "weapon_types": ["bow"],
+  "sprite_asset": "demo_hero"
+}

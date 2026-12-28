@@ -1,0 +1,10 @@
+{
+  "kind": "item",
+  "id": "field_tonic",
+  "name": "Field Tonic",
+  "effect": {
+    "type": "heal_hp",
+    "amount": 10
+  },
+  "uses": 2
+}

@@ -1,0 +1,29 @@
+{
+  "kind": "class",
+  "id": "raider",
+  "name": "Raider",
+  "movement_type": "foot",
+  "base_stats": {
+    "hp": 17,
+    "strength": 6,
+    "magic": 0,
+    "skill": 4,
+    "speed": 5,
+    "luck": 1,
+    "defense": 3,
+    "resistance": 0,
+    "movement": 5
+  },
+  "growths": {
+    "hp": 50,
+    "strength": 40,
+    "magic": 0,
+    "skill": 30,
+    "speed": 35,
+    "luck": 15,
+    "defense": 25,
+    "resistance": 5
+  },
+  "weapon_types": ["maul"],
+  "sprite_asset": "demo_raider"
+}

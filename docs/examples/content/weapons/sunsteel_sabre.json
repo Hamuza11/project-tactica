@@ -1,0 +1,13 @@
+{
+  "kind": "weapon",
+  "id": "sunsteel_sabre",
+  "name": "Sunsteel Sabre",
+  "weapon_type": "sabre",
+  "damage_type": "physical",
+  "might": 5,
+  "hit": 95,
+  "critical": 5,
+  "min_range": 1,
+  "max_range": 1,
+  "uses": 30
+}

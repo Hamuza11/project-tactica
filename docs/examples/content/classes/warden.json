@@ -1,0 +1,29 @@
+{
+  "kind": "class",
+  "id": "warden",
+  "name": "Warden",
+  "movement_type": "heavy",
+  "base_stats": {
+    "hp": 22,
+    "strength": 8,
+    "magic": 0,
+    "skill": 5,
+    "speed": 4,
+    "luck": 2,
+    "defense": 7,
+    "resistance": 1,
+    "movement": 4
+  },
+  "growths": {
+    "hp": 80,
+    "strength": 60,
+    "magic": 5,
+    "skill": 40,
+    "speed": 30,
+    "luck": 25,
+    "defense": 60,
+    "resistance": 20
+  },
+  "weapon_types": ["maul"],
+  "sprite_asset": "demo_hero"
+}

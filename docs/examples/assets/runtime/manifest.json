@@ -1,0 +1,11 @@
+{
+  "format_version": 1,
+  "assets": [
+    { "id": "demo_hero", "metadata": "demo_hero/demo_hero.json" },
+    { "id": "demo_raider", "metadata": "demo_raider/demo_raider.json" },
+    { "id": "demo_ruins", "metadata": "demo_ruins/demo_ruins.json" },
+    { "id": "font_main", "metadata": "font_main/font_main.json" },
+    { "id": "portrait_rin", "metadata": "portrait_rin/portrait_rin.json" },
+    { "id": "title_bg", "metadata": "title_bg/title_bg.json" }
+  ]
+}

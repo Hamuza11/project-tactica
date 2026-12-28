@@ -1,0 +1,8 @@
+{
+  "kind": "terrain",
+  "id": "wall",
+  "name": "Ruin Wall",
+  "move_costs": { "foot": null, "heavy": null, "cavalry": null, "flyer": null },
+  "defense_bonus": 0,
+  "resistance_bonus": 0
+}

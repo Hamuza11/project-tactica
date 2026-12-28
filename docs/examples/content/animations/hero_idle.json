@@ -1,0 +1,8 @@
+{
+  "kind": "animation",
+  "id": "hero_idle",
+  "asset": "demo_hero",
+  "clip": "idle",
+  "fps": 4,
+  "loop": true
+}

@@ -1,0 +1,8 @@
+{
+  "kind": "terrain",
+  "id": "forest",
+  "name": "Forest",
+  "move_costs": { "foot": 2, "heavy": 2, "cavalry": 3, "flyer": 1 },
+  "defense_bonus": 1,
+  "resistance_bonus": 0
+}

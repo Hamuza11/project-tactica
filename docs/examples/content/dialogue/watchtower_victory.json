@@ -1,0 +1,16 @@
+{
+  "kind": "dialogue",
+  "id": "watchtower_victory",
+  "lines": [
+    {
+      "speaker": "Rin",
+      "text": "The fire is ours again. The whole valley will see it.",
+      "portrait": "portrait_rin",
+      "side": "left"
+    },
+    {
+      "speaker": "Elder Mara",
+      "text": "You have given the valley its watch back."
+    }
+  ]
+}

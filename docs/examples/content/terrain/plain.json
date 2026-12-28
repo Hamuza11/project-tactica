@@ -1,0 +1,8 @@
+{
+  "kind": "terrain",
+  "id": "plain",
+  "name": "Plain",
+  "move_costs": { "foot": 1, "heavy": 1, "cavalry": 1, "flyer": 1 },
+  "defense_bonus": 0,
+  "resistance_bonus": 0
+}

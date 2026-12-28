@@ -1,0 +1,16 @@
+{
+  "kind": "unit",
+  "id": "tower_archer",
+  "name": "Tower Archer",
+  "class": "archer",
+  "team": "enemy",
+  "level": 1,
+  "experience": 0,
+  "stat_modifiers": {
+    "speed": 1
+  },
+  "inventory": ["shortbow"],
+  "equipment": "shortbow",
+  "sprite_asset": "demo_raider",
+  "xp_reward": 35
+}

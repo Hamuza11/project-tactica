@@ -1,0 +1,51 @@
+{
+  "kind": "map",
+  "id": "old_watchtower",
+  "name": "The Old Watchtower",
+  "tileset": "demo_ruins",
+  "tile_size": 16,
+  "width": 24,
+  "height": 16,
+  "legend": {
+    ".": { "terrain": "plain", "tile": 0 },
+    "p": { "terrain": "plain", "tile": 5 },
+    "f": { "terrain": "forest", "tile": 1 },
+    "h": { "terrain": "hill", "tile": 2 },
+    "~": { "terrain": "water", "tile": 3 },
+    "#": { "terrain": "wall", "tile": 4 }
+  },
+  "rows": [
+    "########################",
+    "#....ff....hh....ff....#",
+    "#...ff.....pp.....hh...#",
+    "#....p.....pp......p...#",
+    "#....p.....pp...p..p...#",
+    "#..ffp.....pp....p..p..#",
+    "#..f.p.....pp....p.....#",
+    "#....p....~~~~..pp.....#",
+    "#....p...~~~~~~.pp...p.#",
+    "#....p....~~~~..pp.....#",
+    "#..hhp..........pp.....#",
+    "#....p..........pp.....#",
+    "#....p..........pp...ff#",
+    "#....p..........pp..ff.#",
+    "#....p..........pp.....#",
+    "########################"
+  ],
+  "deployments": [
+    { "unit": "rin", "x": 4, "y": 12, "commander": true },
+    { "unit": "toma", "x": 4, "y": 13 },
+    { "unit": "hollow_raider", "x": 13, "y": 4 },
+    { "unit": "hollow_raider", "x": 17, "y": 5 },
+    { "unit": "tower_archer", "x": 21, "y": 8 }
+  ],
+  "objectives": {
+    "victory": { "type": "defeat_all_enemies" },
+    "defeat": { "type": "all_players_defeated" }
+  },
+  "dialogue": {
+    "intro": "watchtower_intro",
+    "victory": "watchtower_victory",
+    "defeat": "watchtower_defeat"
+  }
+}

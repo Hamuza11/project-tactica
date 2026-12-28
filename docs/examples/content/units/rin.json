@@ -1,0 +1,15 @@
+{
+  "kind": "unit",
+  "id": "rin",
+  "name": "Rin",
+  "class": "wayfinder",
+  "team": "player",
+  "level": 1,
+  "experience": 0,
+  "stat_modifiers": {
+    "hp": 2,
+    "luck": 1
+  },
+  "inventory": ["sunsteel_sabre", "field_tonic"],
+  "equipment": "sunsteel_sabre"
+}

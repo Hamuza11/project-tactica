@@ -1,0 +1,32 @@
+{
+  "kind": "class",
+  "id": "wayfinder",
+  "name": "Wayfinder",
+  "movement_type": "foot",
+  "base_stats": {
+    "hp": 18,
+    "strength": 6,
+    "magic": 1,
+    "skill": 7,
+    "speed": 7,
+    "luck": 3,
+    "defense": 4,
+    "resistance": 2,
+    "movement": 5
+  },
+  "growths": {
+    "hp": 70,
+    "strength": 50,
+    "magic": 20,
+    "skill": 55,
+    "speed": 55,
+    "luck": 40,
+    "defense": 35,
+    "resistance": 30
+  },
+  "weapon_types": ["sabre"],
+  "sprite_asset": "demo_hero",
+  "animations": {
+    "idle": "hero_idle"
+  }
+}

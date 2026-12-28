@@ -1,0 +1,10 @@
+{
+  "kind": "dialogue",
+  "id": "watchtower_defeat",
+  "lines": [
+    {
+      "speaker": "Narrator",
+      "text": "The watchtower stays dark."
+    }
+  ]
+}

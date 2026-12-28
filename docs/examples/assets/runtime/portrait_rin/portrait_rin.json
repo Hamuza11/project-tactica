@@ -1,0 +1,21 @@
+{
+  "format_version": 1,
+  "id": "portrait_rin",
+  "type": "image",
+  "texture": {
+    "format": "RGBA8888",
+    "width": 48,
+    "height": 48,
+    "storage_width": 64,
+    "storage_height": 64,
+    "row_bytes": 256,
+    "data_file": "texture.bin",
+    "data_bytes": 16384,
+    "swizzled": false
+  },
+  "transparency": { "mode": "alpha" },
+  "frames": [
+    { "x": 0, "y": 0, "w": 48, "h": 48 }
+  ],
+  "animations": []
+}

@@ -1,0 +1,33 @@
+{
+  "format_version": 1,
+  "id": "font_main",
+  "type": "font",
+  "texture": {
+    "format": "T4",
+    "width": 128,
+    "height": 48,
+    "storage_width": 128,
+    "storage_height": 64,
+    "row_bytes": 64,
+    "data_file": "texture.bin",
+    "data_bytes": 4096,
+    "swizzled": false,
+    "palette": {
+      "format": "RGBA8888",
+      "entries": 16,
+      "data_file": "palette.bin",
+      "data_bytes": 64
+    }
+  },
+  "transparency": { "mode": "palette_index", "index": 0 },
+  "font": {
+    "first_codepoint": 32,
+    "glyph_count": 95,
+    "columns": 16,
+    "cell_width": 8,
+    "cell_height": 8,
+    "advance": 6,
+    "line_height": 10
+  },
+  "animations": []
+}

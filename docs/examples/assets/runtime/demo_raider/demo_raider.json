@@ -1,0 +1,26 @@
+{
+  "format_version": 1,
+  "id": "demo_raider",
+  "type": "spritesheet",
+  "texture": {
+    "format": "RGBA4444",
+    "width": 64,
+    "height": 32,
+    "storage_width": 64,
+    "storage_height": 32,
+    "row_bytes": 128,
+    "data_file": "texture.bin",
+    "data_bytes": 4096,
+    "swizzled": false
+  },
+  "transparency": { "mode": "alpha" },
+  "origin": { "x": 16, "y": 30 },
+  "frames": [
+    { "x": 0, "y": 0, "w": 32, "h": 32 },
+    { "x": 32, "y": 0, "w": 32, "h": 32 }
+  ],
+  "animations": [
+    { "name": "idle", "frames": [0, 1], "fps": 3, "loop": true },
+    { "name": "attack", "frames": [0, 1], "fps": 8, "loop": false }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "kind": "unit",
+  "id": "hollow_raider",
+  "name": "Hollow Raider",
+  "class": "raider",
+  "team": "enemy",
+  "level": 1,
+  "experience": 0,
+  "inventory": ["oakwood_maul"],
+  "equipment": "oakwood_maul",
+  "xp_reward": 30
+}

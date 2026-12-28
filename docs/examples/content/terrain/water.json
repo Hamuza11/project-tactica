@@ -1,0 +1,8 @@
+{
+  "kind": "terrain",
+  "id": "water",
+  "name": "Water",
+  "move_costs": { "foot": null, "heavy": null, "cavalry": null, "flyer": 1 },
+  "defense_bonus": 0,
+  "resistance_bonus": 0
+}
