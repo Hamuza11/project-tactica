@@ -1,8 +1,8 @@
-21:43:925 Core/Config.cpp:1837 I[Config]: Loaded appended config '/tmp/ppsspp-test/psp1000.ini'.
+31:44:537 Core/Config.cpp:1837 I[Config]: Loaded appended config '/tmp/ppsspp-test/psp1000.ini'.
 [boot] Project Tactica 0.3.0-m2 starting
 [boot] Project Tactica 0.3.0-m2 (PSP-1000 baseline, 480x272, 5650 double buffer)
 [mem] kernel free outside newlib heap: total_free=4452352 max_free=4194304 (4096 KiB threshold reserve)
-[mem] newlib sbrk region: size=6560512 free=5144
+[mem] newlib sbrk region: size=6560768 free=5400
 [mem] fixed arenas reserved=6553600 bytes (6400 KiB); 4096 KiB safety reserve is not allocated
 [mem] arena display_list capacity=131072 used=131072
 [mem] arena content      capacity=2097152 used=0
@@ -24,22 +24,22 @@
 [ui] select unit=0 name=Rin at=4,12
 [ui] cancel move-select unit=0
 [ui] danger overlay on
-[perf] frames=300 fps=59.9 logic_us=6 render_us=827 gpu_us=20 swap_vblank_us=15819 cpu_frame_us=853 dropped_vblanks=0 window_us=5004451
 [ui] danger overlay off
-[ui] refused at=12,10 reason=no-unit
-[ui] refused at=12,4 reason=no-unit
-[ui] refused at=12,5 reason=no-unit
 [ui] map menu open turn=1
+[ui] highlight map-command=End Turn
 [ui] map menu resume
+[ui] refused at=21,12 reason=no-unit
+[perf] frames=300 fps=59.9 logic_us=6 render_us=611 gpu_us=20 swap_vblank_us=16035 cpu_frame_us=637 dropped_vblanks=0 window_us=5004451
 [ui] danger overlay on
 [ui] danger overlay off
-[perf] frames=300 fps=59.9 logic_us=6 render_us=380 gpu_us=20 swap_vblank_us=16269 cpu_frame_us=406 dropped_vblanks=0 window_us=5004962
-[ui] refused at=12,5 reason=no-unit
-[ui] refused at=13,5 reason=no-unit
-[ui] refused at=13,6 reason=no-unit
+[ui] refused at=23,12 reason=no-unit
 [ui] map menu open turn=1
-Frame stats: 722 flips in 12.0 emulated seconds, wall 12.042s, 16.68 ms per flip, per second: 63 60 60 59 60 60 60 60 60 60 60
-Frame stats: 660 switches to a different framebuffer, per second: 61 60 60 59 60 60 60 60 60 60 60
-21:56:152 user_main    D[sceKernel]: HLE/sceKernel.cpp:590 KO 288: MemoryPart "heap_block": MemPart: 08847500 - 09b80000	size: 01338b00
-21:56:152 user_main    I[sceKernel]: HLE/sceKernel.cpp:204 Shutting down kernel - 30 kernel objects alive
+[ui] highlight map-command=End Turn
+[ui] map menu resume
+[perf] frames=300 fps=59.9 logic_us=6 render_us=360 gpu_us=20 swap_vblank_us=16289 cpu_frame_us=386 dropped_vblanks=0 window_us=5004962
+[ui] refused at=23,12 reason=no-unit
+Frame stats: 722 flips in 12.0 emulated seconds, wall 12.054s, 16.70 ms per flip, per second: 63 60 59 60 60 60 60 60 60 60 60
+Frame stats: 660 switches to a different framebuffer, per second: 61 60 59 60 60 60 60 60 60 60 60
+31:56:616 user_main    D[sceKernel]: HLE/sceKernel.cpp:590 KO 288: MemoryPart "heap_block": MemPart: 08847400 - 09b80000	size: 01338c00
+31:56:616 user_main    I[sceKernel]: HLE/sceKernel.cpp:204 Shutting down kernel - 30 kernel objects alive
 TIMEOUT (emulated)

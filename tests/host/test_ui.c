@@ -57,6 +57,10 @@ static int test_command_availability(void)
           "down goes to Cancel");
     CHECK(tac_ui_step_command(b, 0, TAC_CMD_WAIT, -1) == TAC_CMD_ATTACK,
           "up goes to Attack");
+    CHECK(tac_ui_step_command(b, 0, 99, 1) == TAC_CMD_ATTACK,
+          "step down from an invalid row lands on Attack");
+    CHECK(tac_ui_step_command(b, 0, -1, -1) == TAC_CMD_CANCEL,
+          "step up from an invalid row lands on Cancel");
 
     /* Wounded Rin enables Item. */
     b->units[0].hp = 8;
@@ -101,6 +105,8 @@ static int test_command_availability(void)
           "acted unit has no first command");
     CHECK(tac_ui_step_command(b, 0, TAC_CMD_ATTACK, 1) == TAC_CMD_ATTACK,
           "step keeps current when nothing is enabled");
+    CHECK(tac_ui_step_command(b, 0, 99, 1) == 99,
+          "invalid row is returned unchanged when nothing is enabled");
     b->units[0].acted = 0u;
 
     /* A frozen battle disables every command. */

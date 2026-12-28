@@ -123,7 +123,6 @@ typedef struct {
     uint8_t cursor_x;
     uint8_t cursor_y;
     uint8_t danger_on;
-    uint8_t forecast_layout;
     tac_camera camera;
     char status[96];
     uint16_t status_color;
@@ -458,7 +457,6 @@ static void demo_set_layout(demo_state *state, int forecast)
     } else {
         tac_layout_field(&state->layout);
     }
-    state->forecast_layout = forecast ? 1u : 0u;
     tac_camera_clamp(&state->camera, DEMO_MAP_W * DEMO_TILE, DEMO_MAP_H * DEMO_TILE,
                      state->layout.map.w, state->layout.map.h);
 }
@@ -730,7 +728,6 @@ static int demo_start_battle(demo_state *state, uint32_t seed)
         return -1;
     }
     tac_layout_field(&state->layout);
-    state->forecast_layout = 0u;
     tac_camera_init(&state->camera, DEMO_MAP_W * DEMO_TILE, DEMO_MAP_H * DEMO_TILE,
                     state->layout.map.w, state->layout.map.h);
     state->cursor_x = DEMO_START_X;
@@ -1184,6 +1181,8 @@ static void demo_update_target(demo_state *state, const tac_input *input)
     }
     if (tac_input_triggered(input, TAC_ACTION_CANCEL)) {
         state->mode = TAC_UI_ACTION_MENU;
+        state->cursor_x = battle->units[index].x;
+        state->cursor_y = battle->units[index].y;
         demo_set_layout(state, 0);
         demo_camera_follow(state, state->cursor_x, state->cursor_y);
         printf("[ui] back action-menu unit=%d\n", index);
@@ -1744,8 +1743,8 @@ static void demo_draw_units(const demo_state *state)
         demo_unit_draw_pos(state, index, &px, &py);
         dst_x = px - cam_x + DEMO_TILE / 2 - DEMO_UNIT_ORIGIN_X;
         dst_y = py - cam_y + DEMO_TILE - DEMO_UNIT_ORIGIN_Y;
-        if (dst_x + DEMO_UNIT_FRAME <= -cam_x || dst_x >= state->layout.map.w - cam_x ||
-            dst_y + DEMO_UNIT_FRAME <= -cam_y || dst_y >= state->layout.map.h - cam_y) {
+        if (dst_x + DEMO_UNIT_FRAME <= 0 || dst_x >= state->layout.map.w ||
+            dst_y + DEMO_UNIT_FRAME <= 0 || dst_y >= state->layout.map.h) {
             continue;
         }
         frame = ((state->time_ms / 450u) + (unsigned int)index) & 1u;
@@ -1996,7 +1995,6 @@ static void demo_draw_terrain_card(const demo_state *state, int y)
     int left = panel->x + 8;
     int move_type = TAC_MOVE_FOOT;
     char line[48];
-    char costs[16];
 
     if (terrain == NULL) {
         demo_text(state, left, y, "Unknown terrain", c->muted);
@@ -2010,11 +2008,6 @@ static void demo_draw_terrain_card(const demo_state *state, int y)
     snprintf(line, sizeof(line), "Def +%u  Res +%u", (unsigned)terrain->defense_bonus,
              (unsigned)terrain->resistance_bonus);
     demo_text(state, left, y + 12, line, c->muted);
-    snprintf(costs, sizeof(costs), "%c %c %c %c",
-             terrain_cost_char(terrain->move_costs[0]),
-             terrain_cost_char(terrain->move_costs[1]),
-             terrain_cost_char(terrain->move_costs[2]),
-             terrain_cost_char(terrain->move_costs[3]));
     snprintf(line, sizeof(line), "Cost F%c H%c C%c Y%c",
              terrain_cost_char(terrain->move_costs[0]),
              terrain_cost_char(terrain->move_costs[1]),
@@ -2029,7 +2022,6 @@ static void demo_draw_terrain_card(const demo_state *state, int y)
         demo_text(state, left, y + 38, line, c->teal);
     }
     demo_text(state, left, y + 54, terrain->note, c->muted);
-    (void)costs;
 }
 
 static void demo_draw_panel_field(const demo_state *state)
@@ -2329,8 +2321,7 @@ static void demo_draw_panel(const demo_state *state)
     if (state->mode == TAC_UI_RESULT) {
         return;
     }
-    if (state->mode == TAC_UI_TARGET_SELECT ||
-        (state->mode == TAC_UI_ACTION_MENU && 0)) {
+    if (state->mode == TAC_UI_TARGET_SELECT) {
         demo_draw_panel_forecast(state);
         return;
     }
@@ -2402,7 +2393,8 @@ static void demo_draw_banner(const demo_state *state)
     tac_gfx_draw_rect(map->x + 48, center_y - 22, map->w - 96, 1, c->gold);
     tac_gfx_draw_rect(map->x + 48, center_y + 21, map->w - 96, 1, c->gold);
     demo_text_center(state, center_x, center_y - 14, state->banner_title,
-                     state->banner_title[0] == 'E' ? c->enemy : c->gold_bright);
+                     state->battle->phase == TAC_PHASE_ENEMY ? c->enemy
+                                                             : c->gold_bright);
     demo_text_center(state, center_x, center_y + 4, state->banner_sub, c->text);
 }
 
@@ -2459,14 +2451,7 @@ static void demo_draw(void *user)
     }
     demo_draw_banner(state);
     demo_draw_panel(state);
-    if (state->mode == TAC_UI_MAP_MENU) {
-        tac_gfx_draw_rect(0, 240, state->layout.map.w, 32, state->colors.strip_bg);
-    }
-    if (state->mode != TAC_UI_MAP_MENU) {
-        demo_draw_context(state);
-    } else {
-        demo_draw_context(state);
-    }
+    demo_draw_context(state);
 }
 
 int demo_app_run(void)

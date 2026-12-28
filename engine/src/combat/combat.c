@@ -193,8 +193,9 @@ int tac_unit_grant_xp(tac_battle *battle, int unit_index, int amount,
 {
     int count = io_count != NULL ? *io_count : 0;
 
-    if (battle == NULL || unit_index < 0 || unit_index >= (int)battle->unit_count ||
-        amount < 0 || battle->units[unit_index].class_index >= battle->defs->class_count) {
+    if (battle == NULL || battle->defs == NULL || unit_index < 0 ||
+        unit_index >= (int)battle->unit_count || amount < 0 ||
+        battle->units[unit_index].class_index >= battle->defs->class_count) {
         return TAC_BATTLE_ERR_ARG;
     }
     grant_xp_add(battle, unit_index, amount, events, event_cap, &count);

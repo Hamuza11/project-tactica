@@ -68,10 +68,11 @@ int tac_ui_step_command(const tac_battle *battle, int unit_index, int current, i
         return current;
     }
     step = dir > 0 ? 1 : -1;
-    if (current < 0 || current >= TAC_CMD_COUNT) {
-        current = dir > 0 ? TAC_CMD_COUNT - 1 : 0;
-    }
     next = current;
+    if (next < 0 || next >= TAC_CMD_COUNT) {
+        /* Start just before the first candidate in the step direction. */
+        next = step > 0 ? TAC_CMD_COUNT - 1 : 0;
+    }
     for (i = 0; i < TAC_CMD_COUNT; i++) {
         next = (next + step + TAC_CMD_COUNT) % TAC_CMD_COUNT;
         if (tac_ui_command_enabled(battle, unit_index, next)) {

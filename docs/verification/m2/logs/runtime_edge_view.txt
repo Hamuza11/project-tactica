@@ -1,0 +1,27 @@
+31:44:196 Core/Config.cpp:1837 I[Config]: Loaded appended config '/tmp/ppsspp-test/psp1000.ini'.
+[boot] Project Tactica 0.3.0-m2 starting
+[boot] Project Tactica 0.3.0-m2 (PSP-1000 baseline, 480x272, 5650 double buffer)
+[mem] kernel free outside newlib heap: total_free=4452352 max_free=4194304 (4096 KiB threshold reserve)
+[mem] newlib sbrk region: size=6560768 free=5400
+[mem] fixed arenas reserved=6553600 bytes (6400 KiB); 4096 KiB safety reserve is not allocated
+[mem] arena display_list capacity=131072 used=131072
+[mem] arena content      capacity=2097152 used=0
+[mem] arena battle       capacity=524288 used=0
+[mem] arena metadata     capacity=524288 used=0
+[mem] arena staging      capacity=1048576 used=0
+[mem] arena audio        capacity=786432 used=0
+[mem] arena ui_save      capacity=393216 used=0
+[mem] arena scene_spare  capacity=1048576 used=0
+[assets] loaded 7 placeholder textures (M1 embedded path; converter replaces these in M3)
+[vram] framebuffers=557056 B (2x 5650, stride 512, 480x272, no depth buffer)
+[vram] pinned_tex=4352/131072 B pinned_clut=128/8192 B scene_tex=18432/1048576 B scene_clut=1024/57344 B
+[vram] used=567 KiB of 2048 KiB (288 KiB margin reserved)
+[battle] created seed=0x02F6E2B1 map=old_watchtower 24x16 turn=1 phase=player result=ongoing units=5
+[battle] arena battle state=83940 B used=83940 B capacity=524288 B (M2 64x64/32-unit check in host tests)
+[phase] player phase turn=1
+[field] FIELD layout map=320x240 context=320x32 panel=160x272
+[field] map 24x16 at 16 px, 5 units, cursor start 4,12, camera 0,0
+31:44:492 user_main    D[sceKernel]: HLE/sceKernel.cpp:590 KO 288: MemoryPart "heap_block": MemPart: 08847400 - 09b80000	size: 01338c00
+31:44:493 user_main    I[sceKernel]: HLE/sceKernel.cpp:204 Shutting down kernel - 30 kernel objects alive
+Screenshot saved to: /tmp/ppsspp-test/run/m2shots/m2_e_01_archer_right_edge.png
+TIMEOUT (emulated)

@@ -406,7 +406,7 @@ For an enemy unit E that is alive and not acted, in runtime index order:
 
 | Input | Action |
 | --- | --- |
-| D-pad / analog stick | Move cursor in battle; move menu selection. Analog dead zone 0.5, snapped to four directions. Cursor repeat: 350 ms initial delay, then 100 ms. |
+| D-pad / analog stick | Move cursor in battle; move menu selection. Analog dead zone 0.5, snapped to four directions. Cursor repeat: 250 ms initial delay, then 90 ms. |
 | Cross | Confirm / advance dialogue. |
 | Circle | Cancel / back; closes top overlay. In dialogue, ignored. |
 | Triangle | Toggle danger range overlay (free cursor in player phase only). |

@@ -143,7 +143,8 @@ int tac_battle_terrain_index(const tac_battle *battle, int x, int y)
 {
     int index;
 
-    if (battle == NULL || !tac_map_in_bounds((int)battle->width, (int)battle->height, x, y)) {
+    if (battle == NULL || battle->defs == NULL ||
+        !tac_map_in_bounds((int)battle->width, (int)battle->height, x, y)) {
         return -1;
     }
     index = (int)battle->cells[y * (int)battle->width + x];
@@ -203,9 +204,11 @@ int tac_battle_refresh_reach(tac_battle *battle, int unit_index)
     int width;
     int height;
     int count;
+    int mov;
     int i;
 
-    if (battle == NULL || unit_index < 0 || unit_index >= (int)battle->unit_count) {
+    if (battle == NULL || battle->defs == NULL || unit_index < 0 ||
+        unit_index >= (int)battle->unit_count) {
         return TAC_BATTLE_ERR_ARG;
     }
     tac_battle_invalidate_overlay(battle);
@@ -220,6 +223,10 @@ int tac_battle_refresh_reach(tac_battle *battle, int unit_index)
     width = (int)battle->width;
     height = (int)battle->height;
     count = width * height;
+    mov = (int)unit->stats[TAC_STAT_MOVEMENT];
+    if (mov > 255) {
+        mov = 255;
+    }
     memset(battle->scratch, 0, (size_t)count);
     for (i = 0; i < (int)battle->unit_count; i++) {
         const tac_unit *other = &battle->units[i];
@@ -236,7 +243,7 @@ int tac_battle_refresh_reach(tac_battle *battle, int unit_index)
     grid = tac_battle_grid(battle);
     tac_map_reach(&grid, battle->scratch, unit->x, unit->y,
                   battle->defs->classes[unit->class_index].movement_type,
-                  (uint8_t)unit->stats[TAC_STAT_MOVEMENT], &battle->reach);
+                  (uint8_t)mov, &battle->reach);
 
     for (i = 0; i < count; i++) {
         int x = i % width;
@@ -698,8 +705,7 @@ int tac_battle_snapshot_save(const tac_battle *battle, tac_battle_snapshot *out)
     return TAC_BATTLE_ERR_NONE;
 }
 
-static int snapshot_unit_valid(const tac_battle *battle, const tac_unit *unit,
-                               int slot, int *out_class)
+static int snapshot_unit_valid(const tac_battle *battle, const tac_unit *unit)
 {
     const tac_battle_defs *defs = battle->defs;
     const tac_unit_def *def;
@@ -715,7 +721,6 @@ static int snapshot_unit_valid(const tac_battle *battle, const tac_unit *unit,
         unit->team > TAC_TEAM_ENEMY) {
         return 0;
     }
-    *out_class = (int)unit->class_index;
     if (unit->level < 1u || unit->level > 20u || unit->xp > 99u) {
         return 0;
     }
@@ -773,7 +778,6 @@ static int snapshot_unit_valid(const tac_battle *battle, const tac_unit *unit,
             return 0;
         }
     }
-    (void)slot;
     return 1;
 }
 
@@ -782,7 +786,7 @@ int tac_battle_snapshot_restore(tac_battle *battle, const tac_battle_snapshot *s
     int i;
     int j;
 
-    if (battle == NULL || snap == NULL) {
+    if (battle == NULL || snap == NULL || battle->defs == NULL) {
         return TAC_BATTLE_ERR_ARG;
     }
     if (snap->unit_count != battle->unit_count ||
@@ -791,9 +795,7 @@ int tac_battle_snapshot_restore(tac_battle *battle, const tac_battle_snapshot *s
         return TAC_BATTLE_ERR_STATE;
     }
     for (i = 0; i < (int)snap->unit_count; i++) {
-        int cls = 0;
-
-        if (!snapshot_unit_valid(battle, &snap->units[i], i, &cls)) {
+        if (!snapshot_unit_valid(battle, &snap->units[i])) {
             return TAC_BATTLE_ERR_STATE;
         }
         if (snap->units[i].alive) {

@@ -187,6 +187,29 @@ static int test_init(void)
         CHECK(tac_battle_init(&g_battle, &bad_defs, 7u) == TAC_BATTLE_ERR_ARG,
               "invalid terrain index rejected");
     }
+
+    /* invalid unit definition fields */
+    {
+        static tac_unit_def bad_units[4];
+        static tac_battle_defs bad_defs;
+        static tac_map_def bad_map;
+        static uint8_t ucells[FX_TILES];
+        static uint8_t utiles[FX_TILES];
+
+        memset(ucells, FX_PLAIN, sizeof(ucells));
+        memset(utiles, 0, sizeof(utiles));
+        bad_map = fx_make_map(ucells, utiles, FX_WIDTH, FX_HEIGHT, FX_DEPLOYMENTS, 5u);
+        memcpy(bad_units, FX_UNITS, sizeof(bad_units));
+        bad_defs = fx_make_defs(&bad_map);
+        bad_defs.units = bad_units;
+        bad_units[0].experience = 100u;
+        CHECK(tac_battle_init(&g_battle, &bad_defs, 7u) == TAC_BATTLE_ERR_ARG,
+              "starting xp above 99 rejected");
+        bad_units[0].experience = 0u;
+        bad_units[0].team = 2u;
+        CHECK(tac_battle_init(&g_battle, &bad_defs, 7u) == TAC_BATTLE_ERR_ARG,
+              "unknown team rejected");
+    }
     return 0;
 }
 
@@ -244,6 +267,22 @@ static int test_overlay_reach(void)
     CHECK(tac_battle_refresh_reach(&g_battle, 0) == TAC_BATTLE_ERR_NONE, "refresh with wall");
     CHECK(!overlay_has(&g_battle, 6, 8, TAC_OVERLAY_MOVE), "wall tile is not reachable");
 
+    /* Movement above 255 clamps to 255 instead of wrapping. */
+    g_battle.units[0].stats[TAC_STAT_MOVEMENT] = 300;
+    CHECK(tac_battle_refresh_reach(&g_battle, 0) == TAC_BATTLE_ERR_NONE,
+          "refresh with movement 300");
+    CHECK(g_battle.reach.mov == 255u, "movement clamps to 255");
+    CHECK(overlay_has(&g_battle, 15, 11, TAC_OVERLAY_MOVE),
+          "clamped movement still reaches the far corner");
+    g_battle.units[0].stats[TAC_STAT_MOVEMENT] = 256;
+    CHECK(tac_battle_refresh_reach(&g_battle, 0) == TAC_BATTLE_ERR_NONE,
+          "refresh with movement 256");
+    CHECK(g_battle.reach.mov == 255u && overlay_has(&g_battle, 5, 8, TAC_OVERLAY_MOVE),
+          "movement 256 does not wrap to zero");
+    g_battle.units[0].stats[TAC_STAT_MOVEMENT] = 5;
+    CHECK(tac_battle_refresh_reach(&g_battle, 0) == TAC_BATTLE_ERR_NONE,
+          "refresh with movement restored");
+
     /* Acted unit cannot build a reach overlay */
     g_battle.result = TAC_RESULT_ONGOING;
     g_battle.units[0].acted = 1u;
@@ -256,6 +295,12 @@ static int test_overlay_reach(void)
     CHECK(tac_battle_refresh_reach(&g_battle, 9) == TAC_BATTLE_ERR_ARG, "bad unit index");
     CHECK(tac_battle_refresh_reach(&g_battle, -1) == TAC_BATTLE_ERR_ARG, "negative unit index");
     CHECK(tac_battle_refresh_reach(NULL, 0) == TAC_BATTLE_ERR_ARG, "null battle refresh");
+    {
+        static tac_battle zeroed;
+        memset(&zeroed, 0, sizeof(zeroed));
+        CHECK(tac_battle_refresh_reach(&zeroed, 0) == TAC_BATTLE_ERR_ARG,
+              "refresh without defs rejected");
+    }
     return 0;
 }
 
@@ -665,6 +710,12 @@ static int test_snapshot(void)
     CHECK(tac_battle_snapshot_save(&g_battle, NULL) == TAC_BATTLE_ERR_ARG, "save null out");
     CHECK(tac_battle_snapshot_restore(&g_battle, NULL) == TAC_BATTLE_ERR_ARG, "restore null");
     CHECK(tac_battle_snapshot_restore(NULL, &snap) == TAC_BATTLE_ERR_ARG, "restore null battle");
+    {
+        static tac_battle zeroed;
+        memset(&zeroed, 0, sizeof(zeroed));
+        CHECK(tac_battle_snapshot_restore(&zeroed, &snap) == TAC_BATTLE_ERR_ARG,
+              "restore into an uninitialized battle rejected");
+    }
 
     /* build some non-trivial state and save it */
     CHECK(tac_battle_move_unit(&g_battle, 0, 6, 8) == TAC_BATTLE_ERR_NONE, "Rin moves");

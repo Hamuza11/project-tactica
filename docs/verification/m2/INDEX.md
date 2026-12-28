@@ -44,7 +44,7 @@ All captures are 480x272 PNGs produced by PPSSPPHeadless `--screenshot-at`.
 | [23_defeat_toma_last_stand_turn10.png](screenshots/23_defeat_toma_last_stand_turn10.png) | Turn 10: Toma alone at low HP against the Tower Archer; move range shown. |
 | [24_defeat_result.png](screenshots/24_defeat_result.png) | `DEFEAT` result overlay, Turn 11. |
 
-### Misc checks (danger overlay, cancel, refusals, map menu)
+### Misc and review checks (danger overlay, cancel, refusals, map menu)
 
 | File | Scenario |
 | --- | --- |
@@ -54,6 +54,7 @@ All captures are 480x272 PNGs produced by PPSSPPHeadless `--screenshot-at`.
 | [33_refused_not_destination.png](screenshots/33_refused_not_destination.png) | Cross on Ruin Wall (4,15): `Cannot stop on that tile.` |
 | [34_acted_unit_greyed.png](screenshots/34_acted_unit_greyed.png) | Rin after Wait at (4,8): greyed sprite, panel `ACTED`. |
 | [35_map_menu.png](screenshots/35_map_menu.png) | Map menu: Resume, End Turn. |
+| [36_archer_right_edge.png](screenshots/36_archer_right_edge.png) | Review check: free cursor moved to the Tower Archer at (21,8); camera at (32,0) and the archer sprite draws at the right edge of the map viewport. |
 
 ## Logs
 
@@ -65,6 +66,7 @@ All captures are 480x272 PNGs produced by PPSSPPHeadless `--screenshot-at`.
 | [logs/runtime_victory.txt](logs/runtime_victory.txt) | Full victory playthrough: UI, move, combat, AI, phases, item, victory, restart. |
 | [logs/runtime_defeat.txt](logs/runtime_defeat.txt) | Pass-only playthrough to defeat on turn 11. |
 | [logs/runtime_misc.txt](logs/runtime_misc.txt) | Danger overlay, cancel paths, refusals, acted unit, map menu. |
+| [logs/runtime_edge_view.txt](logs/runtime_edge_view.txt) | Cursor moved to (21,8) for the right-edge sprite capture. |
 | [logs/runtime_perf.txt](logs/runtime_perf.txt) | 12-second real-time run: `[perf]` windows and frame stats. |
 | [logs/plan_victory.txt](logs/plan_victory.txt) | Host-planned timeline (decisions, expected events, key and capture times) for the victory run. |
 | [logs/plan_defeat.txt](logs/plan_defeat.txt) | Host-planned timeline for the defeat run. |
@@ -78,6 +80,7 @@ All captures are 480x272 PNGs produced by PPSSPPHeadless `--screenshot-at`.
 | [scripts/m2_victory.sh](scripts/m2_victory.sh) | Victory playthrough (44.5 s emulated + result Cross restart). |
 | [scripts/m2_defeat.sh](scripts/m2_defeat.sh) | Defeat playthrough (58.8 s emulated). |
 | [scripts/m2_misc.sh](scripts/m2_misc.sh) | Danger overlay, cancel, refusal, acted and map-menu checks (12.3 s emulated). |
+| [scripts/m2_edge_view.sh](scripts/m2_edge_view.sh) | Right-edge sprite check: 17 Right and 4 Up presses move the free cursor to (21,8) (4.5 s emulated). |
 
 The scripts use the M1 emulator harness paths: PPSSPP extracted under
 `/tmp/ppsspp-test`, memstick at `/tmp/ppsspp-test/run/ms`, config at

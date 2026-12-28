@@ -94,14 +94,43 @@ unchanged from Milestone 1.
   `battle` instead.
 - Version is `0.3.0-m2`.
 
+### 2.5 Review pass
+
+A review after the first Milestone 2 build found and fixed these points:
+
+- Unit sprite culling in `game/src/demo_app.c` now tests the layout viewport
+  (0..map.w, 0..map.h). The old check subtracted the camera twice and ignored
+  it in effect, so units were dropped once they reached column 19 in the
+  `FORECAST` layout or column 21 in the `FIELD` layout, even while their
+  sprite was on screen. The Tower Archer at (21,8) now draws when the camera
+  scrolls to it.
+- Unit definitions with starting XP above 99 or an unknown team are rejected
+  at battle init. A movement stat above 255 clamps to 255 for reach instead
+  of wrapping through the 8-bit movement budget. Reach refresh, XP grants
+  and snapshot restores reject a battle with no definitions. The snapshot
+  record check lost two unused parameters.
+- `tac_ui_step_command` starts an invalid row just before the first candidate
+  in the step direction and returns the original row unchanged when no
+  command is enabled.
+- Demo drawing lost dead branches (`&& 0`, two identical context calls),
+  an unused string buffer and an unused `forecast_layout` field. The phase
+  banner color now comes from the battle phase. Cancel in target selection
+  returns the cursor and camera to the acting unit.
+- Cursor repeat timing in [06-gameplay-rules.md](06-gameplay-rules.md) now
+  matches the implemented and tested values (250 ms delay, 90 ms interval).
+- Host tests gained cases for the new checks in `test_battle.c`,
+  `test_combat.c` and `test_ui.c`. The playthrough plans, all 29 earlier
+  captures (byte-identical) and the logs were regenerated on the reviewed
+  build; one capture and script were added for the right-edge sprite.
+
 ## 3. Build results
 
 | Check | Result |
 | --- | --- |
 | `make check` | Passed: `version test ok: 0.3.0-m2`, `memory test ok`, `input test ok`, `battlefield test ok`, `map test ok`, `combat test ok`, `battle test ok (battle state 83944 B, cap 524288 B)`, `ai test ok`, `ui test ok`; examples validator OK (6 assets, 22 definitions, 1 animation binding). |
 | `make psp` (PSPDEV v20261203, `psp-gcc` 15.2.0) | Passed with `-Wall -Wextra -Werror`; no warnings. |
-| Output sizes | `build/psp/EBOOT.PBP` 247,516 B; `tactica.elf` 1,182,648 B. |
-| `psp-size tactica.elf` | text 242,652 B, data 2,816 B, bss 29,784 B, dec 275,252 B (268.8 KiB; cap 1,536 KiB). |
+| Output sizes | `build/psp/EBOOT.PBP` 247,276 B; `tactica.elf` 1,182,376 B. |
+| `psp-size tactica.elf` | text 242,420 B, data 2,816 B, bss 29,784 B, dec 275,020 B (268.6 KiB; cap 1,536 KiB). |
 
 Build logs: `docs/verification/m2/logs/build_host.txt` and
 `build_psp.txt`.
@@ -128,9 +157,9 @@ Measured in PPSSPPHeadless v2.0.2 from the boot/runtime logs
 | PSP-1000 user partition | 24,576 KiB | 24 MiB |
 | Kernel free after load (`total_free`) | 4,348 KiB (4,452,352 B) | Reserve outside the newlib heap |
 | Max free block (`max_free`) | 4,096 KiB (4,194,304 B) | 4,096 KiB threshold reserve, not allocated |
-| Program image (`psp-size` dec) | 268.8 KiB (275,252 B) | Cap 1,536 KiB |
+| Program image (`psp-size` dec) | 268.6 KiB (275,020 B) | Cap 1,536 KiB |
 | Fixed arenas reserved | 6,400 KiB (6,553,600 B) | All 8 arenas carved at boot |
-| Newlib sbrk region after arenas | 6,560,512 B, 5,144 B free | 6,553,600 B arenas plus 6,912 B bookkeeping |
+| Newlib sbrk region after arenas | 6,560,768 B, 5,400 B free | 6,553,600 B arenas plus 7,168 B bookkeeping |
 | Battle arena during battle | **83,940 B** used (`tac_battle` on PSP) | Cap 524,288 B (16.0 % used; 440,348 B free) |
 | Display list arena | 131,072 B / 131,072 B | Static frame command list |
 | Other arenas (content, metadata, staging, audio, ui_save, scene_spare) | 0 B used | Reserved for later milestones |
@@ -193,14 +222,16 @@ saved as `logs/plan_victory.txt` and `logs/plan_defeat.txt`.
 | 15 | Refusals | Cursor on wall (4,15): `[ui] refused dest=4,15 reason=not-destination`; acted Rin: `[ui] refused unit=0 name=Rin reason=acted`; empty tile: `[ui] refused at=7,12 reason=no-unit`. | `33_refused_not_destination.png`, `34_acted_unit_greyed.png` |
 | 16 | Move, Wait, acted state | Move (4,12) -> (4,8) cost 5 over the hill tile, Wait: `[battle] wait unit=0 name=Rin at=4,8`; sprite greyed, panel `ACTED`. | `34_acted_unit_greyed.png` |
 | 17 | Map menu | Start opens menu (`Resume`, `End Turn`); Circle resumes; text fits the 160 px panel. | `35_map_menu.png` |
+| 18 | Right-edge sprite | Free cursor moved from (4,12) to the Tower Archer at (21,8): camera at (32,0), panel shows the archer card, and the archer sprite draws at the right edge of the 320 px map viewport. | `36_archer_right_edge.png`, `logs/runtime_edge_view.txt` |
 
-Runtime screenshots were inspected visually. All 29 kept captures are listed
-in [docs/verification/m2/INDEX.md](verification/m2/INDEX.md).
+Runtime screenshots were inspected visually. All 30 kept captures are listed
+in [docs/verification/m2/INDEX.md](verification/m2/INDEX.md). The 29 captures
+from the first pass were regenerated byte-identical on the reviewed build.
 
 ### 5.1 Frame time and pacing
 
-A 12-second emulated run with `--realtime --frame-stats` injected 46 inputs
-(selection, move-range cursor movement, danger on/off, cancel, action menu,
+A 12-second emulated run with `--realtime --frame-stats` injected 22 timed
+inputs (unit selection, held cursor movement, cancel, danger on/off and the
 map menu) to exercise the busy overlays. PPSSPPHeadless reported:
 
 | Metric | 5 s window 1 (overlays/menus) | 5 s window 2 (overlays/refusals) |
@@ -208,16 +239,16 @@ map menu) to exercise the busy overlays. PPSSPPHeadless reported:
 | Frames | 300 | 300 |
 | Frames per second | 59.9 | 59.9 |
 | Logic | 6 us | 6 us |
-| Render (display-list build) | 827 us | 380 us |
+| Render (display-list build) | 611 us | 360 us |
 | GPU flush/build | 20 us | 20 us |
-| Swap / vblank wait | 15,819 us | 16,269 us |
-| CPU frame total | 853 us | 406 us |
+| Swap / vblank wait | 16,035 us | 16,289 us |
+| CPU frame total | 637 us | 386 us |
 | Dropped vblanks | 0 | 0 |
 | Window wall time | 5,004,451 us | 5,004,962 us |
 
-End-of-run frame stats: 722 flips in 12.0 emulated seconds (wall 12.042 s),
-16.68 ms per flip, 60 flips per second in seconds 2-12 (63 in the first
-second), 660 framebuffer switches. Full output:
+End-of-run frame stats: 722 flips in 12.0 emulated seconds (wall 12.054 s),
+16.70 ms per flip, 660 framebuffer switches (PPSSPP per-second flip counts:
+63 60 59 60 60 60 60 60 60 60 60). Full output:
 `docs/verification/m2/logs/runtime_perf.txt`.
 
 These timings come from PPSSPP on the Linux host CPU. They show that the
@@ -275,4 +306,5 @@ emulator harness used for M1):
 `plan_simulator.c` compiled against `build/host/libtactica_core.a` produces
 `plan.txt` / `plan_defeat.txt`; `gen_playthrough_scripts.py` turns them into
 `m2_victory.sh` and `m2_defeat.sh`; `m2_misc.sh` is the hand-timed script
-for the danger overlay, cancel and refusal checks.
+for the danger overlay, cancel and refusal checks; `m2_edge_view.sh` moves
+the free cursor to the Tower Archer at (21,8) for the right-edge capture.

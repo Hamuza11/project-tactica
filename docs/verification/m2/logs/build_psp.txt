@@ -5,10 +5,9 @@ psp-gcc (GCC) 15.2.0
 [3]          0 bytes | NULL
 [4]          0 bytes | NULL
 [5]          0 bytes | NULL
-[6]     247156 bytes | tactica_strip.elf
+[6]     246916 bytes | tactica_strip.elf
 [7]          0 bytes | NULL
-
--rw-r--r-- 1 fb0403c8dbcbe8f240f0b2ab53 freebuff  247516 Dec 28 11:21 build/psp/EBOOT.PBP
--rwxr-xr-x 1 fb0403c8dbcbe8f240f0b2ab53 freebuff 1182648 Dec 28 11:21 build/psp/tactica.elf
+-rw-r--r-- 1 fb0403c8dbcbe8f240f0b2ab53 freebuff  247276 Dec 28 12:31 build/psp/EBOOT.PBP
+-rwxr-xr-x 1 fb0403c8dbcbe8f240f0b2ab53 freebuff 1182376 Dec 28 12:31 build/psp/tactica.elf
    text	   data	    bss	    dec	    hex	filename
- 242652	   2816	  29784	 275252	  43334	build/psp/tactica.elf
+ 242420	   2816	  29784	 275020	  4324c	build/psp/tactica.elf

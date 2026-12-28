@@ -69,7 +69,8 @@ int tac_units_resolve(tac_unit *unit, const tac_battle_defs *defs)
     }
     def = &defs->units[unit->def_index];
     if (def->class_index >= defs->class_count ||
-        def->level < 1u || def->level > 20u) {
+        def->level < 1u || def->level > 20u ||
+        def->experience > 99u || def->team > TAC_TEAM_ENEMY) {
         return -1;
     }
     cls = &defs->classes[def->class_index];

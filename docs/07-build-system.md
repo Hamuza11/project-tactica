@@ -253,7 +253,7 @@ Performed on 2026-12-28 in the Linux development environment:
 | Check | Result |
 | --- | --- |
 | `make check` with host `cc` 13.3.0 | Passed: version `0.3.0-m2`, memory, input, battlefield, map, combat, battle, ai and ui host tests; examples validator OK |
-| `make psp` with PSPDEV v20261203 and `psp-gcc` 15.2.0 | Passed without warnings; `build/psp/EBOOT.PBP` 247,516 B, `tactica.elf` 1,182,648 B, `psp-size` dec 275,252 B |
+| `make psp` with PSPDEV v20261203 and `psp-gcc` 15.2.0 | Passed without warnings; `build/psp/EBOOT.PBP` 247,276 B, `tactica.elf` 1,182,376 B, `psp-size` dec 275,020 B |
 | Runtime in PPSSPPHeadless v2.0.2, `PSPModel = 0` appended config | Full battle to victory on turn 6 and to defeat on turn 11; movement overlays, path dots, action menu, item list, forecast layout, combat and counters, AI phase, banners, effects, danger overlay, cancel/refusal paths, map menu and result restart verified; 12 s busy run at 59.9 fps with 0 dropped vblanks |
 | `make doctor` | Host and PSP checks pass with PSPDEV on `PATH`; Tkinter and Pillow are still missing, so the converter section reports FAIL until Milestone 3 packages are installed |
 

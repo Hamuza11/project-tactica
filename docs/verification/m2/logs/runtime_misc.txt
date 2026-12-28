@@ -1,8 +1,8 @@
-21:30:547 Core/Config.cpp:1837 I[Config]: Loaded appended config '/tmp/ppsspp-test/psp1000.ini'.
+31:42:887 Core/Config.cpp:1837 I[Config]: Loaded appended config '/tmp/ppsspp-test/psp1000.ini'.
 [boot] Project Tactica 0.3.0-m2 starting
 [boot] Project Tactica 0.3.0-m2 (PSP-1000 baseline, 480x272, 5650 double buffer)
 [mem] kernel free outside newlib heap: total_free=4452352 max_free=4194304 (4096 KiB threshold reserve)
-[mem] newlib sbrk region: size=6560512 free=5144
+[mem] newlib sbrk region: size=6560768 free=5400
 [mem] fixed arenas reserved=6553600 bytes (6400 KiB); 4096 KiB safety reserve is not allocated
 [mem] arena display_list capacity=131072 used=131072
 [mem] arena content      capacity=2097152 used=0
@@ -33,7 +33,7 @@ Screenshot saved to: /tmp/ppsspp-test/run/m2shots/m2_m_04_select.png
 Screenshot saved to: /tmp/ppsspp-test/run/m2shots/m2_m_05_action_menu_stay.png
 [battle] cancel-move unit=0 name=Rin back=4,12
 Screenshot saved to: /tmp/ppsspp-test/run/m2shots/m2_m_06_cmd_cancel.png
-[perf] frames=300 fps=59.9 logic_us=8 render_us=582 gpu_us=20 swap_vblank_us=16063 cpu_frame_us=610 dropped_vblanks=0 window_us=5004451
+[perf] frames=300 fps=59.9 logic_us=8 render_us=579 gpu_us=20 swap_vblank_us=16065 cpu_frame_us=607 dropped_vblanks=0 window_us=5004451
 [battle] move unit=0 name=Rin from=4,12 to=5,12 cost=1 steps=1
 Screenshot saved to: /tmp/ppsspp-test/run/m2shots/m2_m_07_action_menu_moved.png
 [battle] cancel-move unit=0 name=Rin back=4,12
@@ -47,14 +47,14 @@ Screenshot saved to: /tmp/ppsspp-test/run/m2shots/m2_m_09_refused_dest.png
 [battle] move unit=0 name=Rin from=4,12 to=4,8 cost=5 steps=4
 Screenshot saved to: /tmp/ppsspp-test/run/m2shots/m2_m_10_action_menu_move.png
 [battle] wait unit=0 name=Rin at=4,8
-[perf] frames=300 fps=59.9 logic_us=9 render_us=799 gpu_us=20 swap_vblank_us=15846 cpu_frame_us=828 dropped_vblanks=0 window_us=5004962
+[perf] frames=300 fps=59.9 logic_us=9 render_us=795 gpu_us=20 swap_vblank_us=15850 cpu_frame_us=824 dropped_vblanks=0 window_us=5004962
 Screenshot saved to: /tmp/ppsspp-test/run/m2shots/m2_m_11_acted_greyed.png
 [ui] refused unit=0 name=Rin reason=acted
 Screenshot saved to: /tmp/ppsspp-test/run/m2shots/m2_m_12_refused_acted.png
 [ui] map menu open turn=1
 Screenshot saved to: /tmp/ppsspp-test/run/m2shots/m2_m_13_map_menu.png
 [ui] map menu resume
-21:32:382 user_main    D[sceKernel]: HLE/sceKernel.cpp:590 KO 288: MemoryPart "heap_block": MemPart: 08847500 - 09b80000	size: 01338b00
-21:32:382 user_main    I[sceKernel]: HLE/sceKernel.cpp:204 Shutting down kernel - 30 kernel objects alive
+31:44:146 user_main    D[sceKernel]: HLE/sceKernel.cpp:590 KO 288: MemoryPart "heap_block": MemPart: 08847400 - 09b80000	size: 01338c00
+31:44:146 user_main    I[sceKernel]: HLE/sceKernel.cpp:204 Shutting down kernel - 30 kernel objects alive
 Screenshot saved to: /tmp/ppsspp-test/run/m2shots/m2_m_14_map_resumed.png
 TIMEOUT (emulated)

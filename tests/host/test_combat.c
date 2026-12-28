@@ -762,6 +762,13 @@ static int test_xp_and_level_up(void)
     int i;
     int seed;
 
+    {
+        static tac_battle no_defs;
+        memset(&no_defs, 0, sizeof(no_defs));
+        CHECK(tac_unit_grant_xp(&no_defs, 0, 10, events, 48, NULL) == TAC_BATTLE_ERR_ARG,
+              "grant xp without defs rejected");
+    }
+
     /* Simple thresholds: 30 xp, then 90, then level up at 100. */
     CHECK(reset_battle() == TAC_BATTLE_ERR_NONE, "xp init");
     count = 0;
