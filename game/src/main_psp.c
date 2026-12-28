@@ -1,36 +1,45 @@
 /*
- * Milestone 0 build smoke.
+ * Project Tactica PSP bootstrap (Milestone 1).
  *
- * This is not the game. It proves that the PSP build path produces a native
- * EBOOT that links the shared engine core. Milestone 1 replaces this file
- * with the real game loop.
+ * This is the only game file with PSPSDK-dependent startup. Engine and demo
+ * logic live behind tactica/ public headers and in demo_app.c.
  */
 #include <pspkernel.h>
-#include <pspdebug.h>
-#include <pspdisplay.h>
-#include <pspthreadman.h>
+#include <stdio.h>
 
+#include "demo_app.h"
 #include "tactica/version.h"
+#include "../../engine/src/platform/include/tactica/platform.h"
 
 PSP_MODULE_INFO("ProjectTactica", 0, 0, 1);
 PSP_MAIN_THREAD_ATTR(THREAD_ATTR_USER);
+PSP_MAIN_THREAD_STACK_SIZE_KB(256);
 PSP_HEAP_SIZE_KB(-1);
 PSP_HEAP_THRESHOLD_SIZE_KB(4096);
 
 int main(int argc, char **argv)
 {
+    int result;
+
     (void)argc;
     (void)argv;
 
-    pspDebugScreenInit();
-    pspDebugScreenPrintf("Project Tactica\n");
-    pspDebugScreenPrintf("Milestone 0 build smoke\n");
-    pspDebugScreenPrintf("Engine %s\n", tactica_version_string());
-    pspDebugScreenPrintf("Display 480x272, PSP-1000 baseline\n");
-    pspDebugScreenPrintf("This EBOOT has no gameplay.\n");
+    printf("[boot] Project Tactica %s starting\n", tactica_version_string());
+    fflush(stdout);
 
-    sceDisplayWaitVblankStart();
-    sceKernelSleepThread();
+    if (tac_psp_setup_callbacks() < 0) {
+        printf("[boot] ERROR: exit callback setup failed\n");
+        fflush(stdout);
+    }
 
+    result = demo_app_run();
+    if (result != 0) {
+        printf("[boot] demo exited with error %d\n", result);
+    } else {
+        printf("[boot] clean exit\n");
+    }
+    fflush(stdout);
+
+    sceKernelExitGame();
     return 0;
 }

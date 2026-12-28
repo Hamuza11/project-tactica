@@ -7,8 +7,8 @@ PSPSDK := $(shell psp-config --pspsdk-path)
 TARGET := tactica
 OBJS := $(addprefix $(BUILD)/obj/,$(PSP_SOURCES:.c=.o))
 
-CFLAGS := -std=c11 -O2 -G0 -Wall -Wextra -Werror -I$(ROOT)/engine/include
-LIBS :=
+CFLAGS := -std=c11 -O2 -G0 -Wall -Wextra -Werror -I$(ROOT)/engine/include -I$(ROOT)/game/include
+LIBS := -lpspgu -lpsprtc
 
 EXTRA_TARGETS := EBOOT.PBP
 PSP_EBOOT_TITLE := Project Tactica

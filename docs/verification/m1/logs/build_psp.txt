@@ -1,0 +1,8 @@
+# PSP build artifacts
+-rw-r--r-- 1 fb0403c8dbcbe8f240f0b2ab53 freebuff  203036 Dec 28 08:39 /workspace/chats/0403c8dbcbe8f240f0b2ab53/build/psp/EBOOT.PBP
+-rwxr-xr-x 1 fb0403c8dbcbe8f240f0b2ab53 freebuff 1130132 Dec 28 08:39 /workspace/chats/0403c8dbcbe8f240f0b2ab53/build/psp/tactica.elf
+
+   text	   data	    bss	    dec	    hex	filename
+ 198192	   2816	  29552	 230560	  384a0	/workspace/chats/0403c8dbcbe8f240f0b2ab53/build/psp/tactica.elf
+
+# Compiler: psp-gcc (GCC) 15.2.0

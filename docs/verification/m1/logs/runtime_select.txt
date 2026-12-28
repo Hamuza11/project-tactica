@@ -1,0 +1,40 @@
+39:37:698 Core/Config.cpp:1837 I[Config]: Loaded appended config '/tmp/ppsspp-test/psp1000.ini'.
+39:37:730 user_main    D[sceKernel]: HLE/sceKernelMemory.cpp:865 01743a00=sceKernelMaxFreeMemSize()
+[boot] Project Tactica 0.2.0-m1 starting
+[boot] Project Tactica 0.2.0-m1 (PSP-1000 baseline, 480x272, 5650 double buffer)
+39:37:734 user_main    D[sceKernel]: HLE/sceKernelMemory.cpp:865 00400000=sceKernelMaxFreeMemSize()
+[mem] kernel free outside newlib heap: total_free=4452352 max_free=4194304 (4096 KiB threshold reserve)
+[mem] newlib sbrk region: size=6560256 free=4888
+[mem] fixed arenas reserved=6553600 bytes (6400 KiB); 4096 KiB safety reserve is not allocated
+[mem] arena display_list capacity=131072 used=131072
+[mem] arena content      capacity=2097152 used=0
+[mem] arena battle       capacity=524288 used=0
+[mem] arena metadata     capacity=524288 used=0
+[mem] arena staging      capacity=1048576 used=0
+[mem] arena audio        capacity=786432 used=0
+[mem] arena ui_save      capacity=393216 used=0
+[mem] arena scene_spare  capacity=1048576 used=0
+[assets] loaded 7 placeholder textures (M1 embedded path; converter replaces these in M3)
+[vram] framebuffers=557056 B (2x 5650, stride 512, 480x272, no depth buffer)
+[vram] pinned_tex=4352/131072 B pinned_clut=128/8192 B scene_tex=18432/1048576 B scene_clut=1024/57344 B
+[vram] used=567 KiB of 2048 KiB (288 KiB margin reserved)
+[field] FIELD layout map=320x240 context=320x32 panel=160x272
+[field] map 24x16 at 16 px, 5 units, cursor start 4,12, camera 0,0
+Screenshot saved to: /tmp/ppsspp-test/run/shots/select_00_initial.png
+[field] selected Rin (unit 0) at 4,12
+Screenshot saved to: /tmp/ppsspp-test/run/shots/select_01_cross.png
+[field] START pressed: no action in Milestone 1
+Screenshot saved to: /tmp/ppsspp-test/run/shots/select_02_start.png
+[field] moved cursor=5,12 cam=0,0
+Screenshot saved to: /tmp/ppsspp-test/run/shots/select_03_right_empty.png
+[field] moved cursor=4,12 cam=0,0
+[field] moved cursor=3,12 cam=0,0
+[field] moved cursor=3,13 cam=0,0
+Screenshot saved to: /tmp/ppsspp-test/run/shots/select_04_toma_hover.png
+[field] selected Toma (unit 1) at 3,13
+Screenshot saved to: /tmp/ppsspp-test/run/shots/select_05_toma_selected.png
+[field] released Toma at 3,13
+39:37:991 user_main    D[sceKernel]: HLE/sceKernel.cpp:590 KO 288: MemoryPart "heap_block": MemPart: 0883c600 - 09b80000	size: 01343a00
+39:37:991 user_main    I[sceKernel]: HLE/sceKernel.cpp:204 Shutting down kernel - 30 kernel objects alive
+Screenshot saved to: /tmp/ppsspp-test/run/shots/select_06_deselected.png
+TIMEOUT (emulated)

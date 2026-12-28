@@ -21,7 +21,7 @@
 | Milestone | Outcome | Main proof |
 | --- | --- | --- |
 | M0 | Architecture, formats, memory budget, build system | Docs, passed host/PSP smoke builds, validated JSON examples |
-| M1 | Minimal playable battlefield | EBOOT draws a scrolling tilemap, cursor and selectable unit; PSP pad works |
+| M1 (complete) | Minimal playable battlefield | EBOOT draws a scrolling tilemap, cursor and selectable units; PSP pad works; verified in PPSSPPHeadless v2.0.2 with PSP-1000 config ([report](09-milestone-1.md)) |
 | M2 | Tactical systems | One full battle with movement, combat, enemy turns, victory and defeat |
 | M3 | Desktop asset converter | Custom sprite sheet imported, converted, exported and animated in the PSP game |
 | M4 | Content pipeline | Demo runs from JSON content; new unit/class/map added without recompiling |
@@ -31,6 +31,11 @@
 ## 3. Milestone details
 
 ### Milestone 1: Minimal playable battlefield
+
+**Status (2026-12-28): complete.** Version `0.2.0-m1`. Verified in
+PPSSPPHeadless v2.0.2 with the PSP-1000 profile (`PSPModel = 0`); physical
+PSP-1000 hardware was not available. See
+[09-milestone-1.md](09-milestone-1.md) for measurements, captures and limits.
 
 Scope:
 
@@ -62,6 +67,12 @@ Exit checks:
 - Cross selects a player unit; side panel changes; Start does nothing yet.
 - Frame time and memory boot log are captured; target is 60 fps at 222/222/111
   or the measured numbers are recorded before optimization.
+
+Milestone 1 results: all exit checks above passed in PPSSPPHeadless v2.0.2
+(PSP-1000 config). `make check` and `make psp` pass; memory and VRAM boot logs
+match the tables in [02-psp-graphics-and-memory.md](02-psp-graphics-and-memory.md);
+the 12-second real-time run held 59.9 fps with zero dropped vblanks. Real
+PSP-1000 timing is still open.
 
 ### Milestone 2: Tactical systems
 
@@ -240,6 +251,9 @@ Exit checks:
   under current custom firmware. Record the model, firmware and install path.
 - Secondary: PPSSPP set to PSP-1000 memory profile. Record the emulator
   version. Any result verified only in PPSSPP must say so.
+- Milestone 1 runtime check: PPSSPPHeadless v2.0.2, appended config
+  `[SystemParam]` / `PSPModel = 0`, EBOOT at
+  `ms0:/PSP/GAME/TACTICA/EBOOT.PBP`. No physical PSP-1000 was available.
 - Each milestone has a short manual script (what to press, what to look for).
   Screenshots or short notes are kept with the milestone report.
 - A feature is "tested" only after the check passed on the named target. If
@@ -267,7 +281,7 @@ Exit checks:
 | 7 | Example sprite sheets and converted assets | `assets/source/`, `assets/specs/`, `assets/runtime/` |
 | 8 | Build instructions | [07-build-system.md](07-build-system.md) and README |
 | 9 | Technical documentation | docs set, kept current with code |
-| 10 | Performance and compatibility report | Added in Milestone 6; Milestone 0 only has the plan and smoke results |
+| 10 | Performance and compatibility report | Added in Milestone 6; interim Milestone 1 results are in [09-milestone-1.md](09-milestone-1.md) |
 
 Definition of success: a designer can draw artwork in a preferred drawing
 application, import it into the desktop converter, export PSP-compatible
@@ -279,7 +293,7 @@ code.
 
 | Risk | Impact | Mitigation | Trigger / check |
 | --- | --- | --- | --- |
-| PSP hardware not available for a check | Results only in emulator; hardware bugs missed | State emulator clearly; keep PSP-1000 profile; do not claim hardware success; arrange hardware checks before M5 sign-off | Any milestone claiming PSP runtime success |
+| PSP hardware not available for a check | Results only in emulator; hardware bugs missed | State emulator clearly; keep PSP-1000 profile; do not claim hardware success; arrange hardware checks before M5 sign-off. M1 used PPSSPPHeadless v2.0.2 with `PSPModel = 0`; hardware is still open | Any milestone claiming PSP runtime success |
 | PSPSDK/toolchain setup differences | Build fails on another machine | Record the tested PSPDEV release (v20261203) in the build doc; `make psp-check` gives clear errors; `-G0`, explicit paths | `make psp` on a fresh machine |
 | VRAM too small for scene art | Scene load fails or needs formats changes | 1,024 KiB scene arena, T4/T8 formats, 256 KiB warning, preload size check; measure actual scene sets in M3/M5 | Scene load rejection or arena use above 1 MiB |
 | Main RAM or arena overflow | Crash or missing feature | Fixed arenas with caps, boot logs, 4 MiB heap reserve; size checks on load | High-water log near budget |
@@ -295,6 +309,8 @@ code.
 
 ## 7. Immediate next step
 
-Start Milestone 1 with the PSP bootstrap and GU renderer foundation. Keep the
-Milestone 0 `version` test and example validator in `make check`. Replace the
-smoke EBOOT only after the real loop and tilemap draw code are ready.
+Milestone 1 is complete and verified in PPSSPPHeadless v2.0.2 with the
+PSP-1000 profile. The next step is Milestone 2: add the tactical systems
+(reachable tiles and paths, combat, items, turn flow, AI and the related host
+tests) on top of the existing battlefield slice. A physical PSP-1000 check of
+the EBOOT remains open.
