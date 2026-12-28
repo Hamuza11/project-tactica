@@ -1,0 +1,11 @@
+version test ok: 0.3.0-m2
+memory test ok
+input test ok
+battlefield test ok
+map test ok
+combat test ok
+battle test ok (battle state 83944 B, cap 524288 B)
+ai test ok
+ui test ok
+Validating example project: /workspace/chats/0403c8dbcbe8f240f0b2ab53/docs/examples
+Result: OK (6 assets, 22 definitions, 1 animation bindings checked).

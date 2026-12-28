@@ -5,14 +5,10 @@
 
 #include "tactica/input.h"
 #include "tactica/map.h"
+#include "tactica/types.h"
 
 #define TAC_BF_MAX_UNITS 32
 #define TAC_BF_NO_UNIT (-1)
-
-typedef enum {
-    TAC_TEAM_PLAYER = 0,
-    TAC_TEAM_ENEMY = 1
-} tac_team;
 
 typedef struct {
     const char *name;

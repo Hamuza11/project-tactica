@@ -24,7 +24,7 @@ Host work (Linux x86_64):
 - A C11 compiler (`cc` or `gcc`) with `ar`
 - Python 3.10 or newer (standard library only for the current scripts)
 
-PSP builds (Milestone 1 builds the playable battlefield EBOOT):
+PSP builds (Milestone 2 builds the playable battle EBOOT):
 
 - [PSPDEV](https://pspdev.github.io/) toolchain, which contains PSPSDK,
   `psp-gcc`, `psp-fixup-imports`, `psp-strip`, `mksfoex` and `pack-pbp`.
@@ -52,19 +52,19 @@ No system packages are installed by the Makefile. Only `build/` is written.
 
 ## 3. Targets
 
-Current targets in Milestone 1:
+Current targets in Milestone 2:
 
 | Command | What it does |
 | --- | --- |
 | `make` or `make help` | Print the target list. |
 | `make doctor` | Report host, converter and PSP toolchain status. Exit 0 if host basics pass, even when optional groups are missing. |
 | `make host` | Build `build/host/libtactica_core.a` with the host compiler. |
-| `make test` | Build and run `test_version`, `test_memory`, `test_input` and `test_battlefield`; each prints a `... ok` line. |
+| `make test` | Build and run `test_version`, `test_memory`, `test_input`, `test_battlefield`, `test_map`, `test_combat`, `test_battle`, `test_ai` and `test_ui`; each prints a `... ok` line. |
 | `make examples` | Run `tools/scripts/validate_examples.py docs/examples`. |
 | `make check` | Run `test` and `examples`. This is the main host check. |
 | `make tools-check` | Run `doctor.py --require tools`; exits non-zero if Tkinter or Pillow is missing. |
 | `make psp-check` | Run `doctor.py --require psp`; exits non-zero if the PSP toolchain is missing or incomplete. |
-| `make psp` | Run `psp-check`, then build the PSP battlefield EBOOT in `build/psp/`. |
+| `make psp` | Run `psp-check`, then build the PSP battle demo EBOOT in `build/psp/`. |
 | `make clean` | Remove `build/`. |
 
 Planned targets, added with their features:
@@ -91,7 +91,9 @@ cc -std=c11 -O2 -g -Wall -Wextra -Werror -pedantic
 - Engine logic modules are archived into `build/host/libtactica_core.a`.
 - Host tests are small C programs linked with that archive. They return 0 on
   success and print a short line. The current tests are `test_version.c`,
-  `test_memory.c`, `test_input.c` and `test_battlefield.c`.
+  `test_memory.c`, `test_input.c`, `test_battlefield.c`, `test_map.c`,
+  `test_combat.c`, `test_battle.c`, `test_ai.c` and `test_ui.c`;
+  `m2_fixture.h` holds the shared Milestone 2 fixture definitions.
 
 Host builds have no game window. They test rules, content parsing, save
 round-trips, AI choices and other logic that does not need the GU. Visual
@@ -163,28 +165,33 @@ PSP_HEAP_THRESHOLD_SIZE_KB(4096);
   the main loop stops on the running flag and the process ends with
   `sceKernelExitGame()`.
 
-### 5.2 Milestone 1 EBOOT: playable battlefield
+### 5.2 Milestone 2 EBOOT: playable battle
 
-`make psp` now builds the Milestone 1 battlefield slice. The EBOOT boots into
-a 60 Hz GU loop with:
+`make psp` now builds the Milestone 2 battle demo. The EBOOT boots into a
+60 Hz GU loop with:
 
-- a 24x16 tilemap (24x16 tiles at 16 px) inside the 320x240 `FIELD` map
-  viewport, with camera follow and bounds clamping;
+- the 24x16 Old Watchtower tilemap (16 px tiles) inside the 320x240 `FIELD`
+  map viewport, with camera follow and bounds clamping, and the 288x240 map
+  with 192 px panel in the `FORECAST` layout;
 - a grid cursor moved by the PSP D-pad or analog nub, with press edge and
   repeat (250 ms delay, 90 ms interval);
-- 5 original placeholder units on two teams, Cross selection/release of
-  player units and refusal on enemy or empty tiles;
-- side panel, context strip, T4 font text and two-frame cursor/unit idle
-  animation;
-- embedded placeholder textures (tileset, font, cursor, 4 unit sheets) that
-  the Milestone 3 converter path will replace.
+- Cross/Circle/Start/Triangle actions: unit selection, move range and
+  threat overlays, path dots, action menu, target selection with forecast,
+  item list, map menu (Resume, End Turn), danger range overlay and result
+  restart;
+- 5 original placeholder units on two teams, battle state in the 512 KiB
+  battle arena (83,940 B used on PSP), enemy AI phase with movement tweens,
+  phase banners, hit flashes, floating numbers and greyed acted units;
+- side panel, context strip, T4 font text, two-frame cursor/unit idle
+  animation and embedded placeholder textures from Milestone 1 that the
+  Milestone 3 converter path will replace.
 
 The boot log reports the kernel reserve, newlib sbrk region, fixed arenas,
-loaded assets, VRAM use, layout and map state. Start logs a key press but has
-no gameplay action yet. The EBOOT was run in PPSSPPHeadless v2.0.2 with the
-PSP-1000 profile; results, screenshots and logs are in
-[09-milestone-1.md](09-milestone-1.md) and `docs/verification/m1/`. The
-Milestone 0 smoke program was replaced by this real loop and battlefield.
+loaded assets, VRAM use, battle creation (`[battle] created seed=...`) and
+layout. Battle logs use `[battle]`, `[combat]`, `[ai]`, `[ui]` and `[phase]`
+prefixes. The EBOOT was run in PPSSPPHeadless v2.0.2 with the PSP-1000
+profile; results, screenshots and logs are in
+[10-milestone-2.md](10-milestone-2.md) and `docs/verification/m2/`.
 
 ## 6. Source lists and adding files
 
@@ -239,30 +246,32 @@ For Milestone 1, only `EBOOT.PBP` is needed (placeholder art is embedded):
 Do not place `content/` or `assets/` inside `EBOOT.PBP`. They are separate
 files next to it so content can change without rebuilding the EBOOT.
 
-## 8. Verification status (Milestone 1)
+## 8. Verification status (Milestone 2)
 
 Performed on 2026-12-28 in the Linux development environment:
 
 | Check | Result |
 | --- | --- |
-| `make check` with host `cc` 13.3.0 | Passed: version `0.2.0-m1`, memory, input and battlefield host tests; examples validator OK |
-| `make psp` with PSPDEV v20261203 and `psp-gcc` 15.2.0 | Passed without warnings; `build/psp/EBOOT.PBP` 203,196 B, `tactica.elf` 1,130,268 B, `psp-size` dec 230,636 B |
-| Runtime in PPSSPPHeadless v2.0.2, `PSPModel = 0` appended config | Boot, tilemap scrolling, camera clamps, cursor repeat, Cross select/release/refusal and Start no-op verified; 12 s run at 59.9 fps with 0 dropped vblanks |
+| `make check` with host `cc` 13.3.0 | Passed: version `0.3.0-m2`, memory, input, battlefield, map, combat, battle, ai and ui host tests; examples validator OK |
+| `make psp` with PSPDEV v20261203 and `psp-gcc` 15.2.0 | Passed without warnings; `build/psp/EBOOT.PBP` 247,516 B, `tactica.elf` 1,182,648 B, `psp-size` dec 275,252 B |
+| Runtime in PPSSPPHeadless v2.0.2, `PSPModel = 0` appended config | Full battle to victory on turn 6 and to defeat on turn 11; movement overlays, path dots, action menu, item list, forecast layout, combat and counters, AI phase, banners, effects, danger overlay, cancel/refusal paths, map menu and result restart verified; 12 s busy run at 59.9 fps with 0 dropped vblanks |
 | `make doctor` | Host and PSP checks pass with PSPDEV on `PATH`; Tkinter and Pillow are still missing, so the converter section reports FAIL until Milestone 3 packages are installed |
 
-Details, screenshots and logs: [09-milestone-1.md](09-milestone-1.md) and
-`docs/verification/m1/`.
+Details, screenshots and logs: [10-milestone-2.md](10-milestone-2.md) and
+`docs/verification/m2/`.
 
-Not verified in Milestone 1:
+Not verified in Milestone 2:
 
 - Real PSP-1000 hardware was not available. All runtime results above are
   from PPSSPPHeadless v2.0.2 with the PSP-1000 configuration; hardware and
   Memory Stick behavior remain unverified.
-- Analog nub runtime behavior and Cancel/Menu actions were not exercised in
-  the emulator (analog mapping is covered by host tests).
+- Analog nub runtime behavior was not exercised in the emulator (analog
+  mapping is covered by host tests).
+- Crits, level-ups, weapon breaking, item depletion and commander objective
+  variants are covered by host tests only; they did not occur in the emulator
+  playthroughs.
+- Save/load, title screen, dialogue and Quit to Title are Milestone 5 scope.
 - No converter or converter tests exist yet; placeholder art is embedded.
-- Movement, action menus, combat, enemy turns and turn flow are Milestone 2
-  scope.
 
 ## 9. Common problems
 

@@ -65,7 +65,7 @@ engine/
     graphics/             Texture handles, sprite batch, tilemap, font, animation
     input/                Logical buttons, edge detection, repeat
     audio/                SFX and music interface
-    map/                  Grid, terrain lookup, Dijkstra reachability, path
+    map/                  Grid, terrain lookup, camera, Dijkstra reachability, path
     units/                Runtime unit state, inventory, equipment, actions
     combat/               Preview, deterministic resolution, event records
     ai/                   Enemy action selection
@@ -106,10 +106,10 @@ Host tests take a project root path as an argument. They do not need a PSP.
 | --- | --- | --- |
 | `core` | Boot order, frame loop, fixed 60 Hz logic tick, state stack, arenas, frame timing, event queue | Game rules, drawing details |
 | `platform` | GU setup, display buffers, vblank wait, pad reads, file reads, save directory, clock, logging | Menu flow, content meaning |
-| `graphics` | Texture handles and VRAM placement, sprite and tile drawing, camera, layered render queue, font drawing, animation playback | Battle state, input decisions |
+| `graphics` | Texture handles and VRAM placement, sprite and tile drawing, layered render queue, font drawing, animation playback | Battle state, input decisions, camera |
 | `input` | Logical actions (`confirm`, `cancel`, `cursor`, `menu`, `danger`) from PSP buttons; edge and repeat detection | What an action means in a menu |
 | `audio` | Sound effect and music requests, audio channel budget | Gameplay decisions |
-| `map` | Grid geometry, terrain costs/bonuses, Dijkstra reachable set, path reconstruction, map bounds | Unit stats, UI overlays |
+| `map` | Grid geometry, terrain costs/bonuses, Dijkstra reachable set, path reconstruction, map bounds, pixel camera follow and clamping | Unit stats, UI overlays |
 | `units` | Runtime unit records, resolved stats, HP/XP, inventory instances, durability, equipment, acted flag | Content file parsing, combat formulas |
 | `combat` | Range checks, weapon compatibility, hit/crit/damage preview, deterministic strike and counter resolution, XP and level-up, event records | Input, drawing, RNG seeding source |
 | `ai` | For each enemy: reachable set, target evaluation, destination choice, one action request | Executing rules (it calls combat/map/units) |

@@ -1,0 +1,195 @@
+28:08:172 Core/Config.cpp:1837 I[Config]: Loaded appended config '/tmp/ppsspp-test/psp1000.ini'.
+[boot] Project Tactica 0.3.0-m2 starting
+[boot] Project Tactica 0.3.0-m2 (PSP-1000 baseline, 480x272, 5650 double buffer)
+[mem] kernel free outside newlib heap: total_free=4452352 max_free=4194304 (4096 KiB threshold reserve)
+[mem] newlib sbrk region: size=6560512 free=5144
+[mem] fixed arenas reserved=6553600 bytes (6400 KiB); 4096 KiB safety reserve is not allocated
+[mem] arena display_list capacity=131072 used=131072
+[mem] arena content      capacity=2097152 used=0
+[mem] arena battle       capacity=524288 used=0
+[mem] arena metadata     capacity=524288 used=0
+[mem] arena staging      capacity=1048576 used=0
+[mem] arena audio        capacity=786432 used=0
+[mem] arena ui_save      capacity=393216 used=0
+[mem] arena scene_spare  capacity=1048576 used=0
+[assets] loaded 7 placeholder textures (M1 embedded path; converter replaces these in M3)
+[vram] framebuffers=557056 B (2x 5650, stride 512, 480x272, no depth buffer)
+[vram] pinned_tex=4352/131072 B pinned_clut=128/8192 B scene_tex=18432/1048576 B scene_clut=1024/57344 B
+[vram] used=567 KiB of 2048 KiB (288 KiB margin reserved)
+[battle] created seed=0x02F6E2B1 map=old_watchtower 24x16 turn=1 phase=player result=ongoing units=5
+[battle] arena battle state=83940 B used=83940 B capacity=524288 B (M2 64x64/32-unit check in host tests)
+[phase] player phase turn=1
+[field] FIELD layout map=320x240 context=320x32 panel=160x272
+[field] map 24x16 at 16 px, 5 units, cursor start 4,12, camera 0,0
+[ui] select unit=0 name=Rin at=4,12
+Screenshot saved to: /tmp/ppsspp-test/run/m2shots/m2_v_00_select_t1u0.png
+Screenshot saved to: /tmp/ppsspp-test/run/m2shots/m2_v_01_path_t1u0.png
+[battle] move unit=0 name=Rin from=4,12 to=5,8 cost=5 steps=5
+Screenshot saved to: /tmp/ppsspp-test/run/m2shots/m2_v_02_menu_t1u0.png
+[battle] wait unit=0 name=Rin at=5,8
+[ui] select unit=1 name=Toma at=3,13
+[battle] move unit=1 name=Toma from=3,13 to=5,11 cost=4 steps=4
+[battle] wait unit=1 name=Toma at=5,11
+[ui] map menu open turn=1
+[ui] highlight map-command=End Turn
+[ui] command=end-turn
+[battle] phase=enemy turn=1
+[phase] enemy phase turn=1 banner
+[perf] frames=300 fps=59.9 logic_us=8 render_us=572 gpu_us=20 swap_vblank_us=16072 cpu_frame_us=600 dropped_vblanks=0 window_us=5004451
+Screenshot saved to: /tmp/ppsspp-test/run/m2shots/m2_v_06_enemy_banner_t1.png
+[ai] unit=2 name=Hollow Raider from=13,4 to=8,4 steps=5 target=none attacked=0
+[ai] action_done unit=2 attacked=0 target=-1
+Screenshot saved to: /tmp/ppsspp-test/run/m2shots/m2_v_07_enemy_move.png
+[ai] unit=3 name=Hollow Raider from=17,5 to=12,5 steps=5 target=none attacked=0
+[ai] action_done unit=3 attacked=0 target=-1
+[ai] unit=4 name=Tower Archer from=21,8 to=17,8 steps=4 target=none attacked=0
+[ai] action_done unit=4 attacked=0 target=-1
+[battle] phase=player turn=2
+[phase] player phase turn=2 banner
+Screenshot saved to: /tmp/ppsspp-test/run/m2shots/m2_v_08_player_banner.png
+[ui] select unit=0 name=Rin at=5,8
+[battle] move unit=0 name=Rin from=5,8 to=6,4 cost=5 steps=5
+[battle] wait unit=0 name=Rin at=6,4
+[perf] frames=300 fps=59.9 logic_us=19 render_us=558 gpu_us=20 swap_vblank_us=16078 cpu_frame_us=597 dropped_vblanks=0 window_us=5004962
+[ui] select unit=1 name=Toma at=5,11
+[battle] move unit=1 name=Toma from=5,11 to=5,7 cost=4 steps=4
+[battle] wait unit=1 name=Toma at=5,7
+[ui] map menu open turn=2
+[ui] highlight map-command=End Turn
+[ui] command=end-turn
+[battle] phase=enemy turn=2
+[phase] enemy phase turn=2 banner
+[ai] unit=2 name=Hollow Raider from=8,4 to=7,4 steps=1 target=Rin attacked=1
+[combat] attack_start attacker=2 defender=0
+[combat] strike_start attacker=2 defender=0 weapon=0
+[combat] strike_hit attacker=2 defender=0 damage=10 crit=0 hp=10
+[combat] strike_start attacker=0 defender=2 weapon=0
+[combat] strike_hit attacker=0 defender=2 damage=8 crit=0 hp=9
+[combat] attack_end attacker=2 defender=0
+[ai] action_done unit=2 attacked=1 target=0
+Screenshot saved to: /tmp/ppsspp-test/run/m2shots/m2_v_16_enemy_attack.png
+[ai] unit=3 name=Hollow Raider from=12,5 to=8,4 steps=5 target=none attacked=0
+[ai] action_done unit=3 attacked=0 target=-1
+[ai] unit=4 name=Tower Archer from=17,8 to=17,4 steps=4 target=none attacked=0
+[ai] action_done unit=4 attacked=0 target=-1
+[perf] frames=300 fps=59.9 logic_us=17 render_us=502 gpu_us=20 swap_vblank_us=16136 cpu_frame_us=539 dropped_vblanks=0 window_us=5004961
+[battle] phase=player turn=3
+[phase] player phase turn=3 banner
+[ui] select unit=0 name=Rin at=6,4
+[battle] move unit=0 name=Rin stays at=6,4
+[ui] highlight command=Item
+[ui] command=item item-list count=1
+Screenshot saved to: /tmp/ppsspp-test/run/m2shots/m2_v_20_itemlist_t3u0.png
+[battle] item unit=0 item=field_tonic healed=10 hp=20
+[ui] select unit=1 name=Toma at=5,7
+[battle] move unit=1 name=Toma from=5,7 to=7,5 cost=4 steps=4
+[perf] frames=300 fps=59.9 logic_us=9 render_us=542 gpu_us=20 swap_vblank_us=16104 cpu_frame_us=571 dropped_vblanks=0 window_us=5004961
+[ui] command=attack target-select targets=1 first=7,4 layout=FORECAST
+Screenshot saved to: /tmp/ppsspp-test/run/m2shots/m2_v_24_forecast_t3u1.png
+[ui] attack attacker=1 name=Toma defender=2 name=Hollow Raider
+[combat] attack_start attacker=1 defender=2
+[combat] strike_start attacker=1 defender=2 weapon=0
+[combat] strike_hit attacker=1 defender=2 damage=13 crit=0 hp=0
+[combat] unit_defeated unit=2 name=Hollow Raider by=1
+[combat] attack_end attacker=1 defender=2
+Screenshot saved to: /tmp/ppsspp-test/run/m2shots/m2_v_25_hit_t3u1.png
+[ui] map menu open turn=3
+[ui] highlight map-command=End Turn
+[ui] command=end-turn
+[battle] phase=enemy turn=3
+[phase] enemy phase turn=3 banner
+[ai] unit=3 name=Hollow Raider from=8,4 to=7,4 steps=1 target=Rin attacked=1
+[combat] attack_start attacker=3 defender=0
+[combat] strike_start attacker=3 defender=0 weapon=0
+[combat] strike_miss attacker=3 defender=0
+[combat] strike_start attacker=0 defender=3 weapon=0
+[combat] strike_hit attacker=0 defender=3 damage=8 crit=0 hp=9
+[combat] attack_end attacker=3 defender=0
+[ai] action_done unit=3 attacked=1 target=0
+[ai] unit=4 name=Tower Archer from=17,4 to=13,4 steps=4 target=none attacked=0
+[ai] action_done unit=4 attacked=0 target=-1
+[battle] phase=player turn=4
+[phase] player phase turn=4 banner
+[perf] frames=300 fps=59.9 logic_us=12 render_us=432 gpu_us=20 swap_vblank_us=16211 cpu_frame_us=464 dropped_vblanks=0 window_us=5004962
+[ui] select unit=0 name=Rin at=6,4
+[battle] move unit=0 name=Rin stays at=6,4
+[ui] command=attack target-select targets=1 first=7,4 layout=FORECAST
+Screenshot saved to: /tmp/ppsspp-test/run/m2shots/m2_v_31_forecast_t4u0.png
+[ui] attack attacker=0 name=Rin defender=3 name=Hollow Raider
+[combat] attack_start attacker=0 defender=3
+[combat] strike_start attacker=0 defender=3 weapon=0
+[combat] strike_hit attacker=0 defender=3 damage=8 crit=0 hp=1
+[combat] strike_start attacker=3 defender=0 weapon=0
+[combat] strike_hit attacker=3 defender=0 damage=10 crit=0 hp=10
+[combat] attack_end attacker=0 defender=3
+Screenshot saved to: /tmp/ppsspp-test/run/m2shots/m2_v_32_hit_t4u0.png
+[ui] select unit=1 name=Toma at=7,5
+[battle] move unit=1 name=Toma stays at=7,5
+[ui] command=attack target-select targets=1 first=7,4 layout=FORECAST
+[ui] attack attacker=1 name=Toma defender=3 name=Hollow Raider
+[combat] attack_start attacker=1 defender=3
+[combat] strike_start attacker=1 defender=3 weapon=0
+[combat] strike_hit attacker=1 defender=3 damage=13 crit=0 hp=0
+[combat] unit_defeated unit=3 name=Hollow Raider by=1
+[combat] attack_end attacker=1 defender=3
+[perf] frames=300 fps=59.9 logic_us=9 render_us=503 gpu_us=20 swap_vblank_us=16142 cpu_frame_us=532 dropped_vblanks=0 window_us=5004961
+[ui] map menu open turn=4
+[ui] highlight map-command=End Turn
+[ui] command=end-turn
+[battle] phase=enemy turn=4
+[phase] enemy phase turn=4 banner
+[ai] unit=4 name=Tower Archer from=13,4 to=9,4 steps=4 target=none attacked=0
+[ai] action_done unit=4 attacked=0 target=-1
+[battle] phase=player turn=5
+[phase] player phase turn=5 banner
+[ui] select unit=0 name=Rin at=6,4
+[battle] move unit=0 name=Rin stays at=6,4
+[ui] command=item item-list count=1
+[battle] item unit=0 item=field_tonic healed=10 hp=20
+[perf] frames=300 fps=59.9 logic_us=11 render_us=456 gpu_us=20 swap_vblank_us=16187 cpu_frame_us=487 dropped_vblanks=0 window_us=5004962
+[ui] select unit=1 name=Toma at=7,5
+[battle] move unit=1 name=Toma from=7,5 to=8,4 cost=2 steps=2
+[ui] command=attack target-select targets=1 first=9,4 layout=FORECAST
+[ui] attack attacker=1 name=Toma defender=4 name=Tower Archer
+[combat] attack_start attacker=1 defender=4
+[combat] strike_start attacker=1 defender=4 weapon=0
+[combat] strike_hit attacker=1 defender=4 damage=13 crit=0 hp=3
+[combat] attack_end attacker=1 defender=4
+Screenshot saved to: /tmp/ppsspp-test/run/m2shots/m2_v_47_hit_t5u1.png
+[ui] map menu open turn=5
+[ui] highlight map-command=End Turn
+[ui] command=end-turn
+[battle] phase=enemy turn=5
+[phase] enemy phase turn=5 banner
+[ai] unit=4 name=Tower Archer from=9,4 to=7,3 steps=3 target=Rin attacked=1
+[combat] attack_start attacker=4 defender=0
+[combat] strike_start attacker=4 defender=0 weapon=0
+[combat] strike_hit attacker=4 defender=0 damage=5 crit=0 hp=15
+[combat] attack_end attacker=4 defender=0
+[ai] action_done unit=4 attacked=1 target=0
+Screenshot saved to: /tmp/ppsspp-test/run/m2shots/m2_v_49_enemy_attack.png
+[perf] frames=300 fps=59.9 logic_us=9 render_us=479 gpu_us=20 swap_vblank_us=16167 cpu_frame_us=508 dropped_vblanks=0 window_us=5004961
+[battle] phase=player turn=6
+[phase] player phase turn=6 banner
+[ui] select unit=0 name=Rin at=6,4
+[battle] move unit=0 name=Rin from=6,4 to=6,3 cost=1 steps=1
+[ui] command=attack target-select targets=1 first=7,3 layout=FORECAST
+Screenshot saved to: /tmp/ppsspp-test/run/m2shots/m2_v_54_forecast_t6u0.png
+[ui] attack attacker=0 name=Rin defender=4 name=Tower Archer
+[combat] attack_start attacker=0 defender=4
+[combat] strike_start attacker=0 defender=4 weapon=0
+[combat] strike_hit attacker=0 defender=4 damage=8 crit=0 hp=0
+[combat] unit_defeated unit=4 name=Tower Archer by=0
+[combat] attack_end attacker=0 defender=4
+Screenshot saved to: /tmp/ppsspp-test/run/m2shots/m2_v_55_hit_t6u0.png
+[battle] result=victory turn=6
+Screenshot saved to: /tmp/ppsspp-test/run/m2shots/m2_v_56_result.png
+[ui] new battle
+[battle] created seed=0x02F6E2B1 map=old_watchtower 24x16 turn=1 phase=player result=ongoing units=5
+[battle] arena battle state=83940 B used=83940 B capacity=524288 B (M2 64x64/32-unit check in host tests)
+[phase] player phase turn=1
+[perf] frames=300 fps=59.9 logic_us=8 render_us=440 gpu_us=20 swap_vblank_us=16206 cpu_frame_us=468 dropped_vblanks=0 window_us=5004962
+28:12:045 user_main    D[sceKernel]: HLE/sceKernel.cpp:590 KO 288: MemoryPart "heap_block": MemPart: 08847500 - 09b80000	size: 01338b00
+28:12:045 user_main    I[sceKernel]: HLE/sceKernel.cpp:204 Shutting down kernel - 30 kernel objects alive
+Screenshot saved to: /tmp/ppsspp-test/run/m2shots/m2_v_restart.png
+TIMEOUT (emulated)

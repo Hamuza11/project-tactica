@@ -1,0 +1,288 @@
+PLAN seed=0x02F6E2B1 map=old_watchtower units=5
+PLAN turn=1 player phase
+PLAN turn=1 unit=0 name=Rin action=wait from=4,12 dest=4,12 down=0
+PLAN turn=1 unit=1 name=Toma action=wait from=3,13 dest=3,13 down=0
+PLAN   events: phase=1 turn=1
+PLAN   state: u0(Rin)=4,12 hp20 u1(Toma)=3,13 hp25 u2(Hollow Raider)=13,4 hp17 u3(Hollow Raider)=17,5 hp17 u4(Tower Archer)=21,8 hp16 result=0
+PLAN turn=1 enemy=2 name=Hollow Raider from=13,4 to=8,4 steps=5 target=none attacked=0 anim_ms=510
+PLAN   events: done(u2 attacked=0)
+PLAN   state: u0(Rin)=4,12 hp20 u1(Toma)=3,13 hp25 u2(Hollow Raider)=8,4 hp17 u3(Hollow Raider)=17,5 hp17 u4(Tower Archer)=21,8 hp16 result=0
+PLAN turn=1 enemy=3 name=Hollow Raider from=17,5 to=12,5 steps=5 target=none attacked=0 anim_ms=510
+PLAN   events: done(u3 attacked=0)
+PLAN   state: u0(Rin)=4,12 hp20 u1(Toma)=3,13 hp25 u2(Hollow Raider)=8,4 hp17 u3(Hollow Raider)=12,5 hp17 u4(Tower Archer)=21,8 hp16 result=0
+PLAN turn=1 enemy=4 name=Tower Archer from=21,8 to=17,8 steps=4 target=none attacked=0 anim_ms=440
+PLAN   events: done(u4 attacked=0)
+PLAN   state: u0(Rin)=4,12 hp20 u1(Toma)=3,13 hp25 u2(Hollow Raider)=8,4 hp17 u3(Hollow Raider)=12,5 hp17 u4(Tower Archer)=17,8 hp16 result=0
+PLAN   events: phase=0 turn=2
+PLAN   state: u0(Rin)=4,12 hp20 u1(Toma)=3,13 hp25 u2(Hollow Raider)=8,4 hp17 u3(Hollow Raider)=12,5 hp17 u4(Tower Archer)=17,8 hp16 result=0
+PLAN turn=2 player phase
+PLAN turn=2 unit=0 name=Rin action=wait from=4,12 dest=4,12 down=0
+PLAN turn=2 unit=1 name=Toma action=wait from=3,13 dest=3,13 down=0
+PLAN   events: phase=1 turn=2
+PLAN   state: u0(Rin)=4,12 hp20 u1(Toma)=3,13 hp25 u2(Hollow Raider)=8,4 hp17 u3(Hollow Raider)=12,5 hp17 u4(Tower Archer)=17,8 hp16 result=0
+PLAN turn=2 enemy=2 name=Hollow Raider from=8,4 to=5,6 steps=5 target=none attacked=0 anim_ms=510
+PLAN   events: done(u2 attacked=0)
+PLAN   state: u0(Rin)=4,12 hp20 u1(Toma)=3,13 hp25 u2(Hollow Raider)=5,6 hp17 u3(Hollow Raider)=12,5 hp17 u4(Tower Archer)=17,8 hp16 result=0
+PLAN turn=2 enemy=3 name=Hollow Raider from=12,5 to=7,5 steps=5 target=none attacked=0 anim_ms=510
+PLAN   events: done(u3 attacked=0)
+PLAN   state: u0(Rin)=4,12 hp20 u1(Toma)=3,13 hp25 u2(Hollow Raider)=5,6 hp17 u3(Hollow Raider)=7,5 hp17 u4(Tower Archer)=17,8 hp16 result=0
+PLAN turn=2 enemy=4 name=Tower Archer from=17,8 to=14,9 steps=4 target=none attacked=0 anim_ms=440
+PLAN   events: done(u4 attacked=0)
+PLAN   state: u0(Rin)=4,12 hp20 u1(Toma)=3,13 hp25 u2(Hollow Raider)=5,6 hp17 u3(Hollow Raider)=7,5 hp17 u4(Tower Archer)=14,9 hp16 result=0
+PLAN   events: phase=0 turn=3
+PLAN   state: u0(Rin)=4,12 hp20 u1(Toma)=3,13 hp25 u2(Hollow Raider)=5,6 hp17 u3(Hollow Raider)=7,5 hp17 u4(Tower Archer)=14,9 hp16 result=0
+PLAN turn=3 player phase
+PLAN turn=3 unit=0 name=Rin action=wait from=4,12 dest=4,12 down=0
+PLAN turn=3 unit=1 name=Toma action=wait from=3,13 dest=3,13 down=0
+PLAN   events: phase=1 turn=3
+PLAN   state: u0(Rin)=4,12 hp20 u1(Toma)=3,13 hp25 u2(Hollow Raider)=5,6 hp17 u3(Hollow Raider)=7,5 hp17 u4(Tower Archer)=14,9 hp16 result=0
+PLAN turn=3 enemy=2 name=Hollow Raider from=5,6 to=5,11 steps=5 target=none attacked=0 anim_ms=510
+PLAN   events: done(u2 attacked=0)
+PLAN   state: u0(Rin)=4,12 hp20 u1(Toma)=3,13 hp25 u2(Hollow Raider)=5,11 hp17 u3(Hollow Raider)=7,5 hp17 u4(Tower Archer)=14,9 hp16 result=0
+PLAN turn=3 enemy=3 name=Hollow Raider from=7,5 to=5,8 steps=5 target=none attacked=0 anim_ms=510
+PLAN   events: done(u3 attacked=0)
+PLAN   state: u0(Rin)=4,12 hp20 u1(Toma)=3,13 hp25 u2(Hollow Raider)=5,11 hp17 u3(Hollow Raider)=5,8 hp17 u4(Tower Archer)=14,9 hp16 result=0
+PLAN turn=3 enemy=4 name=Tower Archer from=14,9 to=11,10 steps=4 target=none attacked=0 anim_ms=440
+PLAN   events: done(u4 attacked=0)
+PLAN   state: u0(Rin)=4,12 hp20 u1(Toma)=3,13 hp25 u2(Hollow Raider)=5,11 hp17 u3(Hollow Raider)=5,8 hp17 u4(Tower Archer)=11,10 hp16 result=0
+PLAN   events: phase=0 turn=4
+PLAN   state: u0(Rin)=4,12 hp20 u1(Toma)=3,13 hp25 u2(Hollow Raider)=5,11 hp17 u3(Hollow Raider)=5,8 hp17 u4(Tower Archer)=11,10 hp16 result=0
+PLAN turn=4 player phase
+PLAN turn=4 unit=0 name=Rin action=wait from=4,12 dest=4,12 down=0
+PLAN turn=4 unit=1 name=Toma action=wait from=3,13 dest=3,13 down=0
+PLAN   events: phase=1 turn=4
+PLAN   state: u0(Rin)=4,12 hp20 u1(Toma)=3,13 hp25 u2(Hollow Raider)=5,11 hp17 u3(Hollow Raider)=5,8 hp17 u4(Tower Archer)=11,10 hp16 result=0
+PLAN turn=4 enemy=2 name=Hollow Raider from=5,11 to=4,11 steps=1 target=Rin attacked=1 anim_ms=1370
+PLAN   events: hit(a2->d0 dmg=10 crit=0 hp=10) hit(a0->d2 dmg=8 crit=0 hp=9) done(u2 attacked=1)
+PLAN   state: u0(Rin)=4,12 hp10 u1(Toma)=3,13 hp25 u2(Hollow Raider)=4,11 hp9 u3(Hollow Raider)=5,8 hp17 u4(Tower Archer)=11,10 hp16 result=0
+PLAN turn=4 enemy=3 name=Hollow Raider from=5,8 to=5,12 steps=4 target=Rin attacked=1 anim_ms=1080
+PLAN   events: hit(a3->d0 dmg=10 crit=0 hp=0) defeated(u0 by 3) done(u3 attacked=1)
+PLAN   state: u0(Rin)=dead u1(Toma)=3,13 hp25 u2(Hollow Raider)=4,11 hp9 u3(Hollow Raider)=5,12 hp17 u4(Tower Archer)=11,10 hp16 result=0
+PLAN turn=4 enemy=4 name=Tower Archer from=11,10 to=7,10 steps=4 target=none attacked=0 anim_ms=440
+PLAN   events: done(u4 attacked=0)
+PLAN   state: u0(Rin)=dead u1(Toma)=3,13 hp25 u2(Hollow Raider)=4,11 hp9 u3(Hollow Raider)=5,12 hp17 u4(Tower Archer)=7,10 hp16 result=0
+PLAN   events: phase=0 turn=5
+PLAN   state: u0(Rin)=dead u1(Toma)=3,13 hp25 u2(Hollow Raider)=4,11 hp9 u3(Hollow Raider)=5,12 hp17 u4(Tower Archer)=7,10 hp16 result=0
+PLAN turn=5 player phase
+PLAN turn=5 unit=1 name=Toma action=wait from=3,13 dest=3,13 down=0
+PLAN   events: phase=1 turn=5
+PLAN   state: u0(Rin)=dead u1(Toma)=3,13 hp25 u2(Hollow Raider)=4,11 hp9 u3(Hollow Raider)=5,12 hp17 u4(Tower Archer)=7,10 hp16 result=0
+PLAN turn=5 enemy=2 name=Hollow Raider from=4,11 to=3,12 steps=2 target=Toma attacked=1 anim_ms=1440
+PLAN   events: miss(a2->d1) hit(a1->d2 dmg=13 crit=0 hp=0) defeated(u2 by 1) done(u2 attacked=1)
+PLAN   state: u0(Rin)=dead u1(Toma)=3,13 hp25 u2(Hollow Raider)=dead u3(Hollow Raider)=5,12 hp17 u4(Tower Archer)=7,10 hp16 result=0
+PLAN turn=5 enemy=3 name=Hollow Raider from=5,12 to=3,12 steps=2 target=Toma attacked=1 anim_ms=1440
+PLAN   events: hit(a3->d1 dmg=7 crit=0 hp=18) hit(a1->d3 dmg=13 crit=0 hp=4) done(u3 attacked=1)
+PLAN   state: u0(Rin)=dead u1(Toma)=3,13 hp18 u2(Hollow Raider)=dead u3(Hollow Raider)=3,12 hp4 u4(Tower Archer)=7,10 hp16 result=0
+PLAN turn=5 enemy=4 name=Tower Archer from=7,10 to=4,11 steps=4 target=none attacked=0 anim_ms=440
+PLAN   events: done(u4 attacked=0)
+PLAN   state: u0(Rin)=dead u1(Toma)=3,13 hp18 u2(Hollow Raider)=dead u3(Hollow Raider)=3,12 hp4 u4(Tower Archer)=4,11 hp16 result=0
+PLAN   events: phase=0 turn=6
+PLAN   state: u0(Rin)=dead u1(Toma)=3,13 hp18 u2(Hollow Raider)=dead u3(Hollow Raider)=3,12 hp4 u4(Tower Archer)=4,11 hp16 result=0
+PLAN turn=6 player phase
+PLAN turn=6 unit=1 name=Toma action=wait from=3,13 dest=3,13 down=1
+PLAN   events: phase=1 turn=6
+PLAN   state: u0(Rin)=dead u1(Toma)=3,13 hp18 u2(Hollow Raider)=dead u3(Hollow Raider)=3,12 hp4 u4(Tower Archer)=4,11 hp16 result=0
+PLAN turn=6 enemy=3 name=Hollow Raider from=3,12 to=3,12 steps=0 target=Toma attacked=1 anim_ms=1300
+PLAN   events: hit(a3->d1 dmg=7 crit=0 hp=11) hit(a1->d3 dmg=13 crit=0 hp=0) defeated(u3 by 1) done(u3 attacked=1)
+PLAN   state: u0(Rin)=dead u1(Toma)=3,13 hp11 u2(Hollow Raider)=dead u3(Hollow Raider)=dead u4(Tower Archer)=4,11 hp16 result=0
+PLAN turn=6 enemy=4 name=Tower Archer from=4,11 to=3,11 steps=1 target=Toma attacked=1 anim_ms=870
+PLAN   events: hit(a4->d1 dmg=2 crit=0 hp=9) done(u4 attacked=1)
+PLAN   state: u0(Rin)=dead u1(Toma)=3,13 hp9 u2(Hollow Raider)=dead u3(Hollow Raider)=dead u4(Tower Archer)=3,11 hp16 result=0
+PLAN   events: phase=0 turn=7
+PLAN   state: u0(Rin)=dead u1(Toma)=3,13 hp9 u2(Hollow Raider)=dead u3(Hollow Raider)=dead u4(Tower Archer)=3,11 hp16 result=0
+PLAN turn=7 player phase
+PLAN turn=7 unit=1 name=Toma action=wait from=3,13 dest=3,13 down=0
+PLAN   events: phase=1 turn=7
+PLAN   state: u0(Rin)=dead u1(Toma)=3,13 hp9 u2(Hollow Raider)=dead u3(Hollow Raider)=dead u4(Tower Archer)=3,11 hp16 result=0
+PLAN turn=7 enemy=4 name=Tower Archer from=3,11 to=3,11 steps=0 target=Toma attacked=1 anim_ms=800
+PLAN   events: hit(a4->d1 dmg=2 crit=0 hp=7) done(u4 attacked=1)
+PLAN   state: u0(Rin)=dead u1(Toma)=3,13 hp7 u2(Hollow Raider)=dead u3(Hollow Raider)=dead u4(Tower Archer)=3,11 hp16 result=0
+PLAN   events: phase=0 turn=8
+PLAN   state: u0(Rin)=dead u1(Toma)=3,13 hp7 u2(Hollow Raider)=dead u3(Hollow Raider)=dead u4(Tower Archer)=3,11 hp16 result=0
+PLAN turn=8 player phase
+PLAN turn=8 unit=1 name=Toma action=wait from=3,13 dest=3,13 down=0
+PLAN   events: phase=1 turn=8
+PLAN   state: u0(Rin)=dead u1(Toma)=3,13 hp7 u2(Hollow Raider)=dead u3(Hollow Raider)=dead u4(Tower Archer)=3,11 hp16 result=0
+PLAN turn=8 enemy=4 name=Tower Archer from=3,11 to=3,11 steps=0 target=Toma attacked=1 anim_ms=800
+PLAN   events: hit(a4->d1 dmg=2 crit=0 hp=5) done(u4 attacked=1)
+PLAN   state: u0(Rin)=dead u1(Toma)=3,13 hp5 u2(Hollow Raider)=dead u3(Hollow Raider)=dead u4(Tower Archer)=3,11 hp16 result=0
+PLAN   events: phase=0 turn=9
+PLAN   state: u0(Rin)=dead u1(Toma)=3,13 hp5 u2(Hollow Raider)=dead u3(Hollow Raider)=dead u4(Tower Archer)=3,11 hp16 result=0
+PLAN turn=9 player phase
+PLAN turn=9 unit=1 name=Toma action=wait from=3,13 dest=3,13 down=0
+PLAN   events: phase=1 turn=9
+PLAN   state: u0(Rin)=dead u1(Toma)=3,13 hp5 u2(Hollow Raider)=dead u3(Hollow Raider)=dead u4(Tower Archer)=3,11 hp16 result=0
+PLAN turn=9 enemy=4 name=Tower Archer from=3,11 to=3,11 steps=0 target=Toma attacked=1 anim_ms=800
+PLAN   events: hit(a4->d1 dmg=2 crit=0 hp=3) done(u4 attacked=1)
+PLAN   state: u0(Rin)=dead u1(Toma)=3,13 hp3 u2(Hollow Raider)=dead u3(Hollow Raider)=dead u4(Tower Archer)=3,11 hp16 result=0
+PLAN   events: phase=0 turn=10
+PLAN   state: u0(Rin)=dead u1(Toma)=3,13 hp3 u2(Hollow Raider)=dead u3(Hollow Raider)=dead u4(Tower Archer)=3,11 hp16 result=0
+PLAN turn=10 player phase
+PLAN turn=10 unit=1 name=Toma action=wait from=3,13 dest=3,13 down=0
+PLAN   events: phase=1 turn=10
+PLAN   state: u0(Rin)=dead u1(Toma)=3,13 hp3 u2(Hollow Raider)=dead u3(Hollow Raider)=dead u4(Tower Archer)=3,11 hp16 result=0
+PLAN turn=10 enemy=4 name=Tower Archer from=3,11 to=3,11 steps=0 target=Toma attacked=1 anim_ms=800
+PLAN   events: hit(a4->d1 dmg=2 crit=0 hp=1) done(u4 attacked=1)
+PLAN   state: u0(Rin)=dead u1(Toma)=3,13 hp1 u2(Hollow Raider)=dead u3(Hollow Raider)=dead u4(Tower Archer)=3,11 hp16 result=0
+PLAN   events: phase=0 turn=11
+PLAN   state: u0(Rin)=dead u1(Toma)=3,13 hp1 u2(Hollow Raider)=dead u3(Hollow Raider)=dead u4(Tower Archer)=3,11 hp16 result=0
+PLAN turn=11 player phase
+PLAN turn=11 unit=1 name=Toma action=wait from=3,13 dest=3,13 down=0
+PLAN   events: phase=1 turn=11
+PLAN   state: u0(Rin)=dead u1(Toma)=3,13 hp1 u2(Hollow Raider)=dead u3(Hollow Raider)=dead u4(Tower Archer)=3,11 hp16 result=0
+PLAN turn=11 enemy=4 name=Tower Archer from=3,11 to=3,11 steps=0 target=Toma attacked=1 anim_ms=800
+PLAN   events: hit(a4->d1 dmg=2 crit=0 hp=0) defeated(u1 by 4) done(u4 attacked=1)
+PLAN   state: u0(Rin)=dead u1(Toma)=dead u2(Hollow Raider)=dead u3(Hollow Raider)=dead u4(Tower Archer)=3,11 hp16 result=2
+PLAN result=defeat turn=11
+PLAN result=defeat turn=11
+PLAN END result=2 turn=11 keys=87 shots=63 end_time=58.79
+KEY 1.00 0x4000
+KEY 1.22 0x4000
+KEY 1.46 0x4000
+KEY 1.88 0x80
+KEY 1.98 0x40
+KEY 2.08 0x4000
+KEY 2.30 0x4000
+KEY 2.54 0x4000
+KEY 2.96 0x8
+KEY 3.24 0x40
+KEY 3.34 0x4000
+KEY 6.95 0x4000
+KEY 7.17 0x4000
+KEY 7.41 0x4000
+KEY 7.83 0x80
+KEY 7.93 0x40
+KEY 8.03 0x4000
+KEY 8.25 0x4000
+KEY 8.49 0x4000
+KEY 8.91 0x8
+KEY 9.19 0x40
+KEY 9.29 0x4000
+KEY 12.90 0x4000
+KEY 13.12 0x4000
+KEY 13.36 0x4000
+KEY 13.78 0x80
+KEY 13.88 0x40
+KEY 13.98 0x4000
+KEY 14.20 0x4000
+KEY 14.44 0x4000
+KEY 14.86 0x8
+KEY 15.14 0x40
+KEY 15.24 0x4000
+KEY 18.85 0x4000
+KEY 19.07 0x4000
+KEY 19.31 0x4000
+KEY 19.73 0x80
+KEY 19.83 0x40
+KEY 19.93 0x4000
+KEY 20.15 0x4000
+KEY 20.39 0x4000
+KEY 20.81 0x8
+KEY 21.09 0x40
+KEY 21.19 0x4000
+KEY 26.23 0x4000
+KEY 26.45 0x4000
+KEY 26.69 0x4000
+KEY 27.11 0x8
+KEY 27.39 0x40
+KEY 27.49 0x4000
+KEY 32.96 0x4000
+KEY 33.18 0x4000
+KEY 33.42 0x40
+KEY 33.52 0x4000
+KEY 33.94 0x8
+KEY 34.22 0x40
+KEY 34.32 0x4000
+KEY 38.64 0x4000
+KEY 38.86 0x4000
+KEY 39.10 0x4000
+KEY 39.52 0x8
+KEY 39.80 0x40
+KEY 39.90 0x4000
+KEY 42.85 0x4000
+KEY 43.07 0x4000
+KEY 43.31 0x4000
+KEY 43.73 0x8
+KEY 44.01 0x40
+KEY 44.11 0x4000
+KEY 47.06 0x4000
+KEY 47.28 0x4000
+KEY 47.52 0x4000
+KEY 47.94 0x8
+KEY 48.22 0x40
+KEY 48.32 0x4000
+KEY 51.27 0x4000
+KEY 51.49 0x4000
+KEY 51.73 0x4000
+KEY 52.15 0x8
+KEY 52.43 0x40
+KEY 52.53 0x4000
+KEY 55.48 0x4000
+KEY 55.70 0x4000
+KEY 55.94 0x4000
+KEY 56.36 0x8
+KEY 56.64 0x40
+KEY 56.74 0x4000
+SHOT 1.20 00_select_t1u0
+SHOT 1.42 01_menu_t1u0
+SHOT 2.28 02_select_t1u1
+SHOT 2.50 03_menu_t1u1
+SHOT 3.66 04_enemy_banner_t1
+SHOT 4.35 05_enemy_move
+SHOT 5.95 06_player_banner
+SHOT 7.15 07_select_t2u0
+SHOT 7.37 08_menu_t2u0
+SHOT 8.23 09_select_t2u1
+SHOT 8.45 10_menu_t2u1
+SHOT 9.61 11_enemy_banner_t2
+SHOT 10.30 12_enemy_move
+SHOT 11.90 13_player_banner
+SHOT 13.10 14_select_t3u0
+SHOT 13.32 15_menu_t3u0
+SHOT 14.18 16_select_t3u1
+SHOT 14.40 17_menu_t3u1
+SHOT 15.56 18_enemy_banner_t3
+SHOT 16.25 19_enemy_move
+SHOT 17.85 20_player_banner
+SHOT 19.05 21_select_t4u0
+SHOT 19.27 22_menu_t4u0
+SHOT 20.13 23_select_t4u1
+SHOT 20.35 24_menu_t4u1
+SHOT 21.51 25_enemy_banner_t4
+SHOT 22.24 26_enemy_attack
+SHOT 25.23 27_player_banner
+SHOT 26.43 28_select_t5u1
+SHOT 26.65 29_menu_t5u1
+SHOT 27.81 30_enemy_banner_t5
+SHOT 28.61 31_enemy_attack
+SHOT 31.96 32_player_banner
+SHOT 33.16 33_select_t6u1
+SHOT 33.38 34_menu_t6u1
+SHOT 34.64 35_enemy_banner_t6
+SHOT 35.30 36_enemy_attack
+SHOT 37.64 37_player_banner
+SHOT 38.84 38_select_t7u1
+SHOT 39.06 39_menu_t7u1
+SHOT 40.22 40_enemy_banner_t7
+SHOT 40.88 41_enemy_attack
+SHOT 41.85 42_player_banner
+SHOT 43.05 43_select_t8u1
+SHOT 43.27 44_menu_t8u1
+SHOT 44.43 45_enemy_banner_t8
+SHOT 45.09 46_enemy_attack
+SHOT 46.06 47_player_banner
+SHOT 47.26 48_select_t9u1
+SHOT 47.48 49_menu_t9u1
+SHOT 48.64 50_enemy_banner_t9
+SHOT 49.30 51_enemy_attack
+SHOT 50.27 52_player_banner
+SHOT 51.47 53_select_t10u1
+SHOT 51.69 54_menu_t10u1
+SHOT 52.85 55_enemy_banner_t10
+SHOT 53.51 56_enemy_attack
+SHOT 54.48 57_player_banner
+SHOT 55.68 58_select_t11u1
+SHOT 55.90 59_menu_t11u1
+SHOT 57.06 60_enemy_banner_t11
+SHOT 57.72 61_enemy_attack
+SHOT 58.59 62_result

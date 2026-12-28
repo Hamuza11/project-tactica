@@ -1,0 +1,60 @@
+21:30:547 Core/Config.cpp:1837 I[Config]: Loaded appended config '/tmp/ppsspp-test/psp1000.ini'.
+[boot] Project Tactica 0.3.0-m2 starting
+[boot] Project Tactica 0.3.0-m2 (PSP-1000 baseline, 480x272, 5650 double buffer)
+[mem] kernel free outside newlib heap: total_free=4452352 max_free=4194304 (4096 KiB threshold reserve)
+[mem] newlib sbrk region: size=6560512 free=5144
+[mem] fixed arenas reserved=6553600 bytes (6400 KiB); 4096 KiB safety reserve is not allocated
+[mem] arena display_list capacity=131072 used=131072
+[mem] arena content      capacity=2097152 used=0
+[mem] arena battle       capacity=524288 used=0
+[mem] arena metadata     capacity=524288 used=0
+[mem] arena staging      capacity=1048576 used=0
+[mem] arena audio        capacity=786432 used=0
+[mem] arena ui_save      capacity=393216 used=0
+[mem] arena scene_spare  capacity=1048576 used=0
+[assets] loaded 7 placeholder textures (M1 embedded path; converter replaces these in M3)
+[vram] framebuffers=557056 B (2x 5650, stride 512, 480x272, no depth buffer)
+[vram] pinned_tex=4352/131072 B pinned_clut=128/8192 B scene_tex=18432/1048576 B scene_clut=1024/57344 B
+[vram] used=567 KiB of 2048 KiB (288 KiB margin reserved)
+[battle] created seed=0x02F6E2B1 map=old_watchtower 24x16 turn=1 phase=player result=ongoing units=5
+[battle] arena battle state=83940 B used=83940 B capacity=524288 B (M2 64x64/32-unit check in host tests)
+[phase] player phase turn=1
+[field] FIELD layout map=320x240 context=320x32 panel=160x272
+[field] map 24x16 at 16 px, 5 units, cursor start 4,12, camera 0,0
+[ui] danger overlay on
+Screenshot saved to: /tmp/ppsspp-test/run/m2shots/m2_m_01_danger_on.png
+[ui] danger overlay off
+Screenshot saved to: /tmp/ppsspp-test/run/m2shots/m2_m_02_danger_off.png
+[ui] refused at=7,12 reason=no-unit
+Screenshot saved to: /tmp/ppsspp-test/run/m2shots/m2_m_03_refused_empty.png
+[ui] select unit=0 name=Rin at=4,12
+Screenshot saved to: /tmp/ppsspp-test/run/m2shots/m2_m_04_select.png
+[battle] move unit=0 name=Rin stays at=4,12
+Screenshot saved to: /tmp/ppsspp-test/run/m2shots/m2_m_05_action_menu_stay.png
+[battle] cancel-move unit=0 name=Rin back=4,12
+Screenshot saved to: /tmp/ppsspp-test/run/m2shots/m2_m_06_cmd_cancel.png
+[perf] frames=300 fps=59.9 logic_us=8 render_us=582 gpu_us=20 swap_vblank_us=16063 cpu_frame_us=610 dropped_vblanks=0 window_us=5004451
+[battle] move unit=0 name=Rin from=4,12 to=5,12 cost=1 steps=1
+Screenshot saved to: /tmp/ppsspp-test/run/m2shots/m2_m_07_action_menu_moved.png
+[battle] cancel-move unit=0 name=Rin back=4,12
+Screenshot saved to: /tmp/ppsspp-test/run/m2shots/m2_m_08_cancel_move.png
+[ui] cancel move-select unit=0
+[ui] select unit=0 name=Rin at=4,12
+[ui] refused dest=4,15 reason=not-destination
+Screenshot saved to: /tmp/ppsspp-test/run/m2shots/m2_m_09_refused_dest.png
+[ui] cancel move-select unit=0
+[ui] select unit=0 name=Rin at=4,12
+[battle] move unit=0 name=Rin from=4,12 to=4,8 cost=5 steps=4
+Screenshot saved to: /tmp/ppsspp-test/run/m2shots/m2_m_10_action_menu_move.png
+[battle] wait unit=0 name=Rin at=4,8
+[perf] frames=300 fps=59.9 logic_us=9 render_us=799 gpu_us=20 swap_vblank_us=15846 cpu_frame_us=828 dropped_vblanks=0 window_us=5004962
+Screenshot saved to: /tmp/ppsspp-test/run/m2shots/m2_m_11_acted_greyed.png
+[ui] refused unit=0 name=Rin reason=acted
+Screenshot saved to: /tmp/ppsspp-test/run/m2shots/m2_m_12_refused_acted.png
+[ui] map menu open turn=1
+Screenshot saved to: /tmp/ppsspp-test/run/m2shots/m2_m_13_map_menu.png
+[ui] map menu resume
+21:32:382 user_main    D[sceKernel]: HLE/sceKernel.cpp:590 KO 288: MemoryPart "heap_block": MemPart: 08847500 - 09b80000	size: 01338b00
+21:32:382 user_main    I[sceKernel]: HLE/sceKernel.cpp:204 Shutting down kernel - 30 kernel objects alive
+Screenshot saved to: /tmp/ppsspp-test/run/m2shots/m2_m_14_map_resumed.png
+TIMEOUT (emulated)

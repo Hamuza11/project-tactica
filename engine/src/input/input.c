@@ -14,7 +14,8 @@ static const uint32_t ACTION_BITS[TAC_ACTION_COUNT] = {
     TAC_PAD_RIGHT,
     TAC_PAD_CONFIRM,
     TAC_PAD_CANCEL,
-    TAC_PAD_MENU
+    TAC_PAD_MENU,
+    TAC_PAD_DANGER
 };
 
 static int is_direction(int action)

@@ -10,6 +10,7 @@
 #define TAC_PAD_CONFIRM (1u << 4)
 #define TAC_PAD_CANCEL  (1u << 5)
 #define TAC_PAD_MENU    (1u << 6)
+#define TAC_PAD_DANGER  (1u << 7)
 
 typedef enum {
     TAC_ACTION_UP = 0,
@@ -19,6 +20,7 @@ typedef enum {
     TAC_ACTION_CONFIRM,
     TAC_ACTION_CANCEL,
     TAC_ACTION_MENU,
+    TAC_ACTION_DANGER,
     TAC_ACTION_COUNT
 } tac_action;
 

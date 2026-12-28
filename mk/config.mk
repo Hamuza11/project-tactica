@@ -19,7 +19,12 @@ ENGINE_CORE_SOURCES := \
 	engine/src/core/memory.c \
 	engine/src/core/engine.c \
 	engine/src/input/input.c \
-	engine/src/map/camera.c \
+	engine/src/map/map.c \
+	engine/src/units/units.c \
+	engine/src/battle/battle.c \
+	engine/src/combat/combat.c \
+	engine/src/ai/ai.c \
+	engine/src/ui/ui.c \
 	engine/src/battlefield/battlefield.c \
 	engine/src/layout/layout.c \
 	engine/src/graphics/graphics.c
@@ -28,7 +33,12 @@ HOST_TEST_SOURCES := \
 	tests/host/test_version.c \
 	tests/host/test_memory.c \
 	tests/host/test_input.c \
-	tests/host/test_battlefield.c
+	tests/host/test_battlefield.c \
+	tests/host/test_map.c \
+	tests/host/test_combat.c \
+	tests/host/test_battle.c \
+	tests/host/test_ai.c \
+	tests/host/test_ui.c
 
 PSP_GAME_SOURCES := \
 	game/src/main_psp.c \

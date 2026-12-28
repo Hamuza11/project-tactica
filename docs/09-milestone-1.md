@@ -19,7 +19,7 @@ about real PSP-1000 hardware.
 | PSP bootstrap and real loop | `game/src/main_psp.c`, `engine/src/core/engine.c` |
 | GU renderer and VRAM arenas | `engine/src/platform/psp/psp_gfx.c`, `engine/src/graphics/` |
 | PSP pad input and repeat | `engine/src/platform/psp/psp_input.c`, `engine/src/input/input.c` |
-| Camera, grid, selection logic | `engine/src/map/camera.c`, `engine/src/battlefield/battlefield.c` |
+| Camera, grid, selection logic | `engine/src/map/map.c` (camera moved there from `camera.c` in Milestone 2), `engine/src/battlefield/battlefield.c` |
 | `FIELD` layout and demo app | `engine/src/layout/layout.c`, `game/src/demo_app.c` |
 | Embedded original placeholder art | `tools/scripts/gen_m1_placeholder.py`, `game/src/demo_assets.c` |
 | Host tests | `tests/host/test_memory.c`, `test_input.c`, `test_battlefield.c` |
@@ -49,7 +49,7 @@ about real PSP-1000 hardware.
 | `core/memory.c` | Fixed arenas: display_list 128 KiB, content 2,048 KiB, battle 512 KiB, metadata 512 KiB, staging 1,024 KiB, audio 768 KiB, ui_save 384 KiB, scene_spare 1,024 KiB (6,400 KiB total). |
 | `core/engine.c` | `tac_engine_run`, 60 Hz frame accounting, `[perf]` logging, memory summary. |
 | `input/input.c` | Logical buttons: Up/Down/Left/Right, Confirm, Cancel, Menu. D-pad and analog nub (deadzone, dominant axis), edge detection, repeat delay 250 ms and interval 90 ms. |
-| `map/camera.c` | Pixel camera clamped to map bounds; `tac_camera_follow` snaps one tile when the cursor leaves the viewport. |
+| `map/camera.c` (now `map/map.c` in Milestone 2) | Pixel camera clamped to map bounds; `tac_camera_follow` snaps one tile when the cursor leaves the viewport. |
 | `battlefield/battlefield.c` | Map descriptors, terrain lookup, unit lookup at a tile, cursor movement, player-unit selection/release, enemy/empty refusal. |
 | `layout/layout.c` | `FIELD` layout: map `(0,0,320,240)`, context strip `(0,240,320,32)`, side panel `(320,0,160,272)`. |
 | `graphics/graphics.c` | Texture validation and registration, sprite batch and text drawing through the platform backend. |

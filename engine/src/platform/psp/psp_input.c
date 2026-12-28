@@ -43,6 +43,9 @@ void tac_input_poll(tac_input *input, uint32_t dt_ms)
         if ((pad.Buttons & PSP_CTRL_START) != 0u) {
             raw.buttons |= TAC_PAD_MENU;
         }
+        if ((pad.Buttons & PSP_CTRL_TRIANGLE) != 0u) {
+            raw.buttons |= TAC_PAD_DANGER;
+        }
     }
     raw.lx = pad.Lx;
     raw.ly = pad.Ly;
