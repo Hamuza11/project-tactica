@@ -1,8 +1,8 @@
-40:37:195 Core/Config.cpp:1837 I[Config]: Loaded appended config '/tmp/ppsspp-test/psp1000.ini'.
-40:37:227 user_main    D[sceKernel]: HLE/sceKernelMemory.cpp:865 01743a00=sceKernelMaxFreeMemSize()
+23:42:542 Core/Config.cpp:1837 I[Config]: Loaded appended config '/tmp/ppsspp-test/psp1000.ini'.
+23:42:570 user_main    D[sceKernel]: HLE/sceKernelMemory.cpp:865 01743a00=sceKernelMaxFreeMemSize()
 [boot] Project Tactica 0.2.0-m1 starting
 [boot] Project Tactica 0.2.0-m1 (PSP-1000 baseline, 480x272, 5650 double buffer)
-40:37:229 user_main    D[sceKernel]: HLE/sceKernelMemory.cpp:865 00400000=sceKernelMaxFreeMemSize()
+23:42:572 user_main    D[sceKernel]: HLE/sceKernelMemory.cpp:865 00400000=sceKernelMaxFreeMemSize()
 [mem] kernel free outside newlib heap: total_free=4452352 max_free=4194304 (4096 KiB threshold reserve)
 [mem] newlib sbrk region: size=6560256 free=4888
 [mem] fixed arenas reserved=6553600 bytes (6400 KiB); 4096 KiB safety reserve is not allocated
@@ -44,7 +44,7 @@
 [field] moved cursor=23,15 cam=64,16
 Screenshot saved to: /tmp/ppsspp-test/run/shots/boundary_01_bottom_right.png
 [field] moved cursor=22,15 cam=64,16
-[perf] frames=300 emu_fps=59.9 logic_us=5 render_us=357 gpu_us=19 swap_vblank_us=16293 cpu_frame_us=381 dropped_vblanks=0 window_us=5004641
+[perf] frames=300 fps=59.9 logic_us=7 render_us=358 gpu_us=20 swap_vblank_us=16289 cpu_frame_us=385 dropped_vblanks=0 window_us=5004642
 [field] moved cursor=21,15 cam=64,16
 [field] moved cursor=20,15 cam=64,16
 [field] moved cursor=19,15 cam=64,16
@@ -82,8 +82,8 @@ Screenshot saved to: /tmp/ppsspp-test/run/shots/boundary_01_bottom_right.png
 [field] moved cursor=0,2 cam=0,16
 [field] moved cursor=0,1 cam=0,16
 [field] moved cursor=0,0 cam=0,0
-[perf] frames=300 emu_fps=59.9 logic_us=6 render_us=353 gpu_us=19 swap_vblank_us=16298 cpu_frame_us=378 dropped_vblanks=0 window_us=5004962
-40:37:872 user_main    D[sceKernel]: HLE/sceKernel.cpp:590 KO 288: MemoryPart "heap_block": MemPart: 0883c600 - 09b80000	size: 01343a00
-40:37:872 user_main    I[sceKernel]: HLE/sceKernel.cpp:204 Shutting down kernel - 30 kernel objects alive
+[perf] frames=300 fps=59.9 logic_us=7 render_us=354 gpu_us=20 swap_vblank_us=16293 cpu_frame_us=381 dropped_vblanks=0 window_us=5004962
+23:43:120 user_main    D[sceKernel]: HLE/sceKernel.cpp:590 KO 288: MemoryPart "heap_block": MemPart: 0883c600 - 09b80000	size: 01343a00
+23:43:120 user_main    I[sceKernel]: HLE/sceKernel.cpp:204 Shutting down kernel - 30 kernel objects alive
 Screenshot saved to: /tmp/ppsspp-test/run/shots/boundary_02_top_left.png
 TIMEOUT (emulated)

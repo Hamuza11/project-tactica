@@ -102,6 +102,8 @@ void tac_backend_scene_reset(void)
 {
     g_scene_tex_used = 0u;
     g_scene_clut_used = 0u;
+    /* A new scene texture can reuse a slot address; force a fresh GU bind. */
+    g_bound_texture = NULL;
 }
 
 void tac_backend_get_vram_stats(tac_vram_stats *stats)

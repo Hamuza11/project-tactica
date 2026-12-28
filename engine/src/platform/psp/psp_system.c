@@ -69,7 +69,9 @@ uint64_t tac_platform_now_us(void)
     if (resolution == 0u) {
         return 0u;
     }
-    return ((uint64_t)tick * 1000000ull) / resolution;
+    /* Split seconds and sub-second ticks so the multiply cannot overflow. */
+    return ((uint64_t)tick / resolution) * 1000000ull +
+           (((uint64_t)tick % resolution) * 1000000ull) / resolution;
 }
 
 uint32_t tac_platform_vcount(void)

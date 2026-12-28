@@ -227,11 +227,14 @@ static int test_enemy_refusal(void)
     int events;
 
     tac_input_reset(&input);
-    tac_bf_init(&field, &g_map, 4u, 5u);
+    tac_bf_init(&field, &g_map, 4u, 13u);
+    events = tap(&input, &field, TAC_PAD_CONFIRM);
+    CHECK(events == TAC_BF_EVENT_SELECTED && field.selected == 1,
+          "Toma selected before moving to enemy");
     for (i = 0; i < 9; i++) {
         tap(&input, &field, TAC_PAD_RIGHT);
     }
-    for (i = 0; i < 1; i++) {
+    for (i = 0; i < 9; i++) {
         tap(&input, &field, TAC_PAD_UP);
     }
     CHECK(field.cursor_x == 13u && field.cursor_y == 4u, "cursor reached raider at 13,4");
@@ -239,7 +242,24 @@ static int test_enemy_refusal(void)
     CHECK(events == TAC_BF_EVENT_REFUSED, "enemy selection refused");
     CHECK(field.status == TAC_BF_STATUS_NOT_PLAYER, "enemy refusal status");
     CHECK(field.status_unit == 2, "enemy status unit index");
-    CHECK(field.selected == TAC_BF_NO_UNIT, "no enemy selected");
+    CHECK(field.selected == 1, "enemy refusal keeps the existing selection");
+    return 0;
+}
+
+static int test_zero_size_map(void)
+{
+    tac_map_desc empty;
+    tac_battlefield field;
+    tac_input input;
+    int events;
+
+    memset(&empty, 0, sizeof(empty));
+    memset(&field, 0, sizeof(field));
+    tac_input_reset(&input);
+    events = tap_on(&input, &empty, &field, TAC_PAD_RIGHT | TAC_PAD_CONFIRM);
+    CHECK(events == 0, "zero-size map ignores input");
+    CHECK(field.cursor_x == 0u && field.cursor_y == 0u,
+          "zero-size map cursor stays put");
     return 0;
 }
 
@@ -302,6 +322,9 @@ int main(void)
         return 1;
     }
     if (test_enemy_refusal() != 0) {
+        return 1;
+    }
+    if (test_zero_size_map() != 0) {
         return 1;
     }
     if (test_small_map_and_layout() != 0) {

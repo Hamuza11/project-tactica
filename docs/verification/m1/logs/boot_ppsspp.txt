@@ -1,7 +1,7 @@
 # Source: PPSSPPHeadless v2.0.2 debug log snippets
-39:37:698 Core/Config.cpp:1837 I[Config]: Loaded appended config '/tmp/ppsspp-test/psp1000.ini'.
-39:37:699 Core/MemMap.cpp:528 I[MemMap]: Memory system initialized. Base at 0x721800000000 (RAM at @ 0x1927890, uncached @ 0x1927870)
-39:37:730 user_main    D[sceKernel]: HLE/sceKernelMemory.cpp:865 01743a00=sceKernelMaxFreeMemSize()
-39:37:734 user_main    D[sceKernel]: HLE/sceKernelMemory.cpp:865 00400000=sceKernelMaxFreeMemSize()
-39:37:991 user_main    D[sceKernel]: HLE/sceKernel.cpp:590 KO 288: MemoryPart "heap_block": MemPart: 0883c600 - 09b80000	size: 01343a00
-39:37:993 Core/MemMap.cpp:715 D[MemMap]: Memory system shut down.
+23:40:637 Core/Config.cpp:1837 I[Config]: Loaded appended config '/tmp/ppsspp-test/psp1000.ini'.
+23:40:639 Core/MemMap.cpp:528 I[MemMap]: Memory system initialized. Base at 0x712900000000 (RAM at @ 0x1927890, uncached @ 0x1927870)
+23:40:751 user_main    D[sceKernel]: HLE/sceKernelMemory.cpp:865 01743a00=sceKernelMaxFreeMemSize()
+23:40:754 user_main    D[sceKernel]: HLE/sceKernelMemory.cpp:865 00400000=sceKernelMaxFreeMemSize()
+23:40:972 user_main    D[sceKernel]: HLE/sceKernel.cpp:590 KO 288: MemoryPart "heap_block": MemPart: 0883c600 - 09b80000	size: 01343a00
+23:40:976 Core/MemMap.cpp:715 D[MemMap]: Memory system shut down.

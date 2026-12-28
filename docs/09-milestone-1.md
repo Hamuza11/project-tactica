@@ -32,8 +32,9 @@ about real PSP-1000 hardware.
 - `PSP_MODULE_INFO("ProjectTactica", 0, 0, 1)`, user-mode main thread,
   `PSP_MAIN_THREAD_STACK_SIZE_KB(256)`, `PSP_HEAP_SIZE_KB(-1)`,
   `PSP_HEAP_THRESHOLD_SIZE_KB(4096)`, `PSP_LARGE_MEMORY := 0`.
-- A separate exit-callback thread registers `sceKernelRegisterExitCallback`
-  and calls `sceKernelExitGame`; the main loop also stops on the running flag.
+- A separate exit-callback thread registers `sceKernelRegisterExitCallback`;
+  its callback clears the running flag. The main loop then stops and `main`
+  calls `sceKernelExitGame`.
 - The loop runs at 60 Hz on the vblank clock (`sceDisplayWaitVblankStart`),
   polls input once per frame, updates logic, draws and swaps the framebuffers.
 - `tac_core_log_memory` and the demo print boot logs for memory, VRAM, assets,
@@ -109,8 +110,8 @@ scope and are not present.
 | --- | --- |
 | `make check` | Passed: `version test ok: 0.2.0-m1`, `memory test ok`, `input test ok`, `battlefield test ok`; examples validator OK (6 assets, 22 definitions, 1 animation binding). |
 | `make psp` (PSPDEV v20261203, `psp-gcc` 15.2.0) | Passed with `-Wall -Wextra -Werror`; no warnings. |
-| Output sizes | `build/psp/EBOOT.PBP` 203,036 B; `tactica.elf` 1,130,132 B. |
-| `psp-size tactica.elf` | text 198,192 B, data 2,816 B, bss 29,552 B, dec 230,560 B (225.2 KiB; cap 1,536 KiB). |
+| Output sizes | `build/psp/EBOOT.PBP` 203,196 B; `tactica.elf` 1,130,268 B. |
+| `psp-size tactica.elf` | text 198,332 B, data 2,816 B, bss 29,488 B, dec 230,636 B (225.2 KiB; cap 1,536 KiB). |
 
 Build logs are in `docs/verification/m1/logs/build_host.txt` and
 `build_psp.txt`.
@@ -129,7 +130,7 @@ log (`docs/verification/m1/logs/boot_ppsspp.txt`,
 | Max free before newlib heap (`sceKernelMaxFreeMemSize`) | 23,822.5 KiB (`0x01743A00`) | After ELF load and loader/kernel bookkeeping |
 | Newlib heap block (`heap_block`, `0x0883C600-0x09B80000`, size `0x01343A00`) | 19,726.5 KiB (20,199,936 B) | Max free minus 4,096 KiB threshold |
 | Kernel safety reserve outside newlib heap | 4,096 KiB max free, 4,348 KiB total free | Not allocated; includes stack and I/O room |
-| Program image (`psp-size` dec) | 225.2 KiB (230,560 B) | Cap 1,536 KiB |
+| Program image (`psp-size` dec) | 225.2 KiB (230,636 B) | Cap 1,536 KiB |
 | Fixed arenas reserved | 6,400 KiB (6,553,600 B) | All 8 arenas carved at boot; only display_list (128 KiB) is used so far |
 | Newlib sbrk region after arena reservation | 6,406.5 KiB, 4,888 B free | Includes 6,656 B of newlib/malloc bookkeeping |
 | Uncommitted inside newlib heap block | **13,320 KiB** (13,639,680 B) | Target `>= 8,448 KiB`; margin 4,872 KiB |
@@ -177,7 +178,7 @@ with `--screenshot-at=SECONDS:FILE`. The debug logs confirm
 | 5 | Cross on Toma, then Cross again | First press: `selected Toma (unit 1) at 3,13`, teal brackets on Toma. Second press: `released Toma at 3,13`, `SELECTED None`, status `Toma released.` | `05_toma_selected.png`, `06_toma_released.png` |
 | 6 | Hover enemy and press Cross | `refused at 13,4: Hollow Raider is an enemy unit`; `SELECTED None`; enemy card shows TEAM ENEMY, HP 17/17, stats. | `07_enemy_selection_refused.png`, `runtime_enemy.txt` |
 | 7 | Scroll right | x=19 keeps camera 0; x=20 -> camera 16; x=21 -> 32; x=22 -> 48; x=23 -> 64. | `08_camera_x20_cam16.png`, `09_camera_x23_cam64.png`, `runtime_scroll.txt` |
-| 8 | Scroll down at right edge | y=12,13 keep camera y=0; y=14 and y=15 give camera `(64,16)`; cursor stops at (23,15). | `10_camera_x23y15_cam64_16.png` |
+| 8 | Scroll down at right edge | y=12,13,14 keep camera y=0; y=15 gives camera `(64,16)`; cursor stops at (23,15). | `10_camera_x23y15_cam64_16.png` |
 | 9 | Cross on Ruin Wall tile (23,15) | `refused at 23,15: no unit on this tile`; panel shows Ruin Wall card. | `11_wall_cross_refused.png` |
 | 10 | Return to top-left | Cursor reaches (0,0), camera returns to (0,0); map edges are drawn correctly. | `12_corner_cam0_0.png`, `runtime_scroll.txt` |
 | 11 | Hold Right 2.5 s, Down 1.2 s, Left 3.5 s, Up 2.0 s | Cursor repeats while held, clamps at x=23, y=15, x=0 and y=0; no out-of-range move is logged and camera clamps at (64,16) and (0,0). | `13_hold_boundary_bottom_right.png`, `14_hold_boundary_top_left.png`, `runtime_boundary.txt` |
@@ -194,16 +195,16 @@ synthetic right/down/cross presses. PPSSPPHeadless reported:
 | Metric | 5 s window 1 | 5 s window 2 |
 | --- | ---: | ---: |
 | Frames | 300 | 300 |
-| Emulated FPS | 59.9 | 59.9 |
-| Logic | 5 us | 5 us |
-| Render (display-list build) | 357 us | 349 us |
-| GPU flush/build | 19 us | 19 us |
-| Swap / vblank wait | 16,294 us | 16,304 us |
-| CPU frame total | 381 us | 373 us |
+| Frames per second | 59.9 | 59.9 |
+| Logic | 6 us | 6 us |
+| Render (display-list build) | 357 us | 350 us |
+| GPU flush/build | 20 us | 20 us |
+| Swap / vblank wait | 16,290 us | 16,299 us |
+| CPU frame total | 383 us | 376 us |
 | Dropped vblanks | 0 | 0 |
-| Window wall time | 5,004,641 us | 5,004,962 us |
+| Window wall time | 5,004,642 us | 5,004,962 us |
 
-End-of-run frame stats: 722 flips in 12.0 emulated seconds (wall 12.038 s),
+End-of-run frame stats: 722 flips in 12.0 emulated seconds (wall 12.037 s),
 16.67 ms per flip, 60 flips per second in seconds 2-12 (62 in the first
 second), 660 framebuffer switches. Full output:
 `docs/verification/m1/logs/runtime_perf.txt`.

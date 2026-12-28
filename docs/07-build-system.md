@@ -246,7 +246,7 @@ Performed on 2026-12-28 in the Linux development environment:
 | Check | Result |
 | --- | --- |
 | `make check` with host `cc` 13.3.0 | Passed: version `0.2.0-m1`, memory, input and battlefield host tests; examples validator OK |
-| `make psp` with PSPDEV v20261203 and `psp-gcc` 15.2.0 | Passed without warnings; `build/psp/EBOOT.PBP` 203,036 B, `tactica.elf` 1,130,132 B, `psp-size` dec 230,560 B |
+| `make psp` with PSPDEV v20261203 and `psp-gcc` 15.2.0 | Passed without warnings; `build/psp/EBOOT.PBP` 203,196 B, `tactica.elf` 1,130,268 B, `psp-size` dec 230,636 B |
 | Runtime in PPSSPPHeadless v2.0.2, `PSPModel = 0` appended config | Boot, tilemap scrolling, camera clamps, cursor repeat, Cross select/release/refusal and Start no-op verified; 12 s run at 59.9 fps with 0 dropped vblanks |
 | `make doctor` | Host and PSP checks pass with PSPDEV on `PATH`; Tkinter and Pillow are still missing, so the converter section reports FAIL until Milestone 3 packages are installed |
 

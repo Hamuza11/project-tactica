@@ -29,12 +29,12 @@
 [field] moved cursor=11,15 cam=0,16
 [field] refused at 11,15: no unit on this tile
 [field] refused at 11,15: no unit on this tile
+[perf] frames=300 fps=59.9 logic_us=6 render_us=357 gpu_us=20 swap_vblank_us=16290 cpu_frame_us=383 dropped_vblanks=0 window_us=5004642
 [field] moved cursor=10,15 cam=0,16
-[perf] frames=300 emu_fps=59.9 logic_us=5 render_us=357 gpu_us=19 swap_vblank_us=16294 cpu_frame_us=381 dropped_vblanks=0 window_us=5004641
 [field] moved cursor=9,15 cam=0,16
 [field] moved cursor=8,15 cam=0,16
 [field] moved cursor=7,15 cam=0,16
-[perf] frames=300 emu_fps=59.9 logic_us=5 render_us=349 gpu_us=19 swap_vblank_us=16304 cpu_frame_us=373 dropped_vblanks=0 window_us=5004962
-Frame stats: 722 flips in 12.0 emulated seconds, wall 12.038s, 16.67 ms per flip, per second: 62 60 60 60 60 60 60 60 60 60 60
+[perf] frames=300 fps=59.9 logic_us=6 render_us=350 gpu_us=20 swap_vblank_us=16299 cpu_frame_us=376 dropped_vblanks=0 window_us=5004962
+Frame stats: 722 flips in 12.0 emulated seconds, wall 12.037s, 16.67 ms per flip, per second: 62 60 60 60 60 60 60 60 60 60 60
 Frame stats: 660 switches to a different framebuffer, per second: 60 60 60 60 60 60 60 60 60 60 60
 TIMEOUT (emulated)

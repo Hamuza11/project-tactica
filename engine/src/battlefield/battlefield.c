@@ -111,7 +111,8 @@ int tac_bf_handle_input(tac_battlefield *field, const tac_map_desc *map,
     int32_t map_w;
     int32_t map_h;
 
-    if (field == NULL || map == NULL || input == NULL) {
+    if (field == NULL || map == NULL || input == NULL ||
+        map->width == 0u || map->height == 0u) {
         return 0;
     }
 

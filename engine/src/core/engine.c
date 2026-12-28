@@ -87,7 +87,7 @@ int tac_engine_run(const tac_app *app, void *user)
             fps10 = (uint32_t)(((uint64_t)window_frames * 10u * 1000000u) /
                                elapsed_us);
 
-            printf("[perf] frames=%u emu_fps=%u.%u logic_us=%u render_us=%u "
+            printf("[perf] frames=%u fps=%u.%u logic_us=%u render_us=%u "
                    "gpu_us=%u swap_vblank_us=%u cpu_frame_us=%u "
                    "dropped_vblanks=%u window_us=%u\n",
                    (unsigned)window_frames, (unsigned)(fps10 / 10u),

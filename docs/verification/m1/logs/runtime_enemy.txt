@@ -1,8 +1,8 @@
-40:37:980 Core/Config.cpp:1837 I[Config]: Loaded appended config '/tmp/ppsspp-test/psp1000.ini'.
-40:38:020 user_main    D[sceKernel]: HLE/sceKernelMemory.cpp:865 01743a00=sceKernelMaxFreeMemSize()
+23:42:260 Core/Config.cpp:1837 I[Config]: Loaded appended config '/tmp/ppsspp-test/psp1000.ini'.
+23:42:296 user_main    D[sceKernel]: HLE/sceKernelMemory.cpp:865 01743a00=sceKernelMaxFreeMemSize()
 [boot] Project Tactica 0.2.0-m1 starting
 [boot] Project Tactica 0.2.0-m1 (PSP-1000 baseline, 480x272, 5650 double buffer)
-40:38:022 user_main    D[sceKernel]: HLE/sceKernelMemory.cpp:865 00400000=sceKernelMaxFreeMemSize()
+23:42:298 user_main    D[sceKernel]: HLE/sceKernelMemory.cpp:865 00400000=sceKernelMaxFreeMemSize()
 [mem] kernel free outside newlib heap: total_free=4452352 max_free=4194304 (4096 KiB threshold reserve)
 [mem] newlib sbrk region: size=6560256 free=4888
 [mem] fixed arenas reserved=6553600 bytes (6400 KiB); 4096 KiB safety reserve is not allocated
@@ -38,7 +38,7 @@
 [field] moved cursor=13,5 cam=0,0
 [field] moved cursor=13,4 cam=0,0
 [field] refused at 13,4: Hollow Raider is an enemy unit
-40:38:263 user_main    D[sceKernel]: HLE/sceKernel.cpp:590 KO 288: MemoryPart "heap_block": MemPart: 0883c600 - 09b80000	size: 01343a00
-40:38:263 user_main    I[sceKernel]: HLE/sceKernel.cpp:204 Shutting down kernel - 30 kernel objects alive
+23:42:475 user_main    D[sceKernel]: HLE/sceKernel.cpp:590 KO 288: MemoryPart "heap_block": MemPart: 0883c600 - 09b80000	size: 01343a00
+23:42:475 user_main    I[sceKernel]: HLE/sceKernel.cpp:204 Shutting down kernel - 30 kernel objects alive
 Screenshot saved to: /tmp/ppsspp-test/run/shots/enemy_01_refused.png
 TIMEOUT (emulated)

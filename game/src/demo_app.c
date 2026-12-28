@@ -217,6 +217,11 @@ static void demo_log_vram(void)
     fflush(stdout);
 }
 
+static int valid_unit_index(int index)
+{
+    return index >= 0 && index < DEMO_UNIT_COUNT;
+}
+
 static int legend_lookup(char symbol, uint8_t *terrain, uint8_t *tile)
 {
     switch (symbol) {
@@ -331,7 +336,7 @@ static void demo_update(void *user, const tac_input *input, uint32_t tick_ms)
     }
     if ((events & TAC_BF_EVENT_SELECTED) != 0) {
         int index = (int)state->field.selected;
-        if (index >= 0 && index < DEMO_UNIT_COUNT) {
+        if (valid_unit_index(index)) {
             printf("[field] selected %s (unit %d) at %u,%u\n",
                    state->units[index].name, index,
                    (unsigned)state->field.cursor_x,
@@ -340,7 +345,7 @@ static void demo_update(void *user, const tac_input *input, uint32_t tick_ms)
     }
     if ((events & TAC_BF_EVENT_DESELECTED) != 0) {
         int index = (int)state->field.status_unit;
-        if (index >= 0 && index < DEMO_UNIT_COUNT) {
+        if (valid_unit_index(index)) {
             printf("[field] released %s at %u,%u\n", state->units[index].name,
                    (unsigned)state->field.cursor_x,
                    (unsigned)state->field.cursor_y);
@@ -348,7 +353,7 @@ static void demo_update(void *user, const tac_input *input, uint32_t tick_ms)
     }
     if ((events & TAC_BF_EVENT_REFUSED) != 0) {
         int index = (int)state->field.status_unit;
-        if (index >= 0 && index < DEMO_UNIT_COUNT) {
+        if (state->field.status == TAC_BF_STATUS_NOT_PLAYER && valid_unit_index(index)) {
             printf("[field] refused at %u,%u: %s is an enemy unit\n",
                    (unsigned)state->field.cursor_x,
                    (unsigned)state->field.cursor_y, state->units[index].name);
@@ -365,7 +370,7 @@ static void demo_update(void *user, const tac_input *input, uint32_t tick_ms)
 
 static void demo_draw_tilemap(const demo_state *state)
 {
-    tac_sprite sprites[24 * 16];
+    tac_sprite sprites[DEMO_MAP_W * DEMO_MAP_H];
     int count = 0;
     int tile = (int)state->map.tile_size;
     int cam_x = (int)state->field.camera.x;
@@ -433,13 +438,13 @@ static void demo_draw_brackets(const demo_state *state, unsigned int tile_x,
 
 static void demo_draw_selection(const demo_state *state)
 {
-    const tac_bf_unit *unit;
+    int index = (int)state->field.selected;
 
-    if (state->field.selected == TAC_BF_NO_UNIT) {
+    if (!valid_unit_index(index)) {
         return;
     }
-    unit = &state->units[state->field.selected];
-    demo_draw_brackets(state, unit->x, unit->y, state->colors.teal);
+    demo_draw_brackets(state, state->units[index].x, state->units[index].y,
+                       state->colors.teal);
 }
 
 static void demo_draw_units(const demo_state *state)
@@ -455,14 +460,11 @@ static void demo_draw_units(const demo_state *state)
     for (i = 0; i < DEMO_UNIT_COUNT; i++) {
         order[i] = i;
     }
-    /* Stable insertion sort: anchor y first, then runtime unit index. */
+    /* Stable insertion sort by anchor y; ties keep runtime unit index order. */
     for (i = 1; i < count; i++) {
         int key = order[i];
         j = i - 1;
-        while (j >= 0 &&
-               (state->units[order[j]].y > state->units[key].y ||
-                (state->units[order[j]].y == state->units[key].y &&
-                 order[j] > key))) {
+        while (j >= 0 && state->units[order[j]].y > state->units[key].y) {
             order[j + 1] = order[j];
             j--;
         }
@@ -513,13 +515,13 @@ static void demo_text_right(const demo_state *state, int right_x, int y,
 
 static const char *status_message(const demo_state *state, uint16_t *color)
 {
+    static char buffer[64];
     int index = (int)state->field.status_unit;
 
     switch ((tac_bf_status)state->field.status) {
     case TAC_BF_STATUS_SELECTED:
         *color = state->colors.teal;
-        if (index >= 0 && index < DEMO_UNIT_COUNT) {
-            static char buffer[64];
+        if (valid_unit_index(index)) {
             snprintf(buffer, sizeof(buffer), "%s selected. Press CROSS to release.",
                      state->units[index].name);
             return buffer;
@@ -527,8 +529,7 @@ static const char *status_message(const demo_state *state, uint16_t *color)
         return "Unit selected.";
     case TAC_BF_STATUS_DESELECTED:
         *color = state->colors.muted;
-        if (index >= 0 && index < DEMO_UNIT_COUNT) {
-            static char buffer[64];
+        if (valid_unit_index(index)) {
             snprintf(buffer, sizeof(buffer), "%s released.", state->units[index].name);
             return buffer;
         }
@@ -554,6 +555,7 @@ static void demo_draw_panel(const demo_state *state)
     const tac_terrain_info *terrain;
     int hover_index;
     int selected_index = (int)state->field.selected;
+    int has_selection = valid_unit_index(selected_index);
 
     tac_gfx_draw_rect(layout->panel.x, layout->panel.y, layout->panel.w,
                       layout->panel.h, c->panel_bg);
@@ -567,8 +569,8 @@ static void demo_draw_panel(const demo_state *state)
     demo_text(state, 328, 42, "TURN 1  PLAYER PHASE", c->text);
     demo_text(state, 328, 54, "SELECTED", c->muted);
     demo_text(state, 328, 64,
-              selected_index >= 0 ? state->units[selected_index].name : "None",
-              selected_index >= 0 ? c->gold_bright : c->muted);
+              has_selection ? state->units[selected_index].name : "None",
+              has_selection ? c->gold_bright : c->muted);
     tac_gfx_draw_rect(328, 77, 136, 1, c->border);
 
     snprintf(line, sizeof(line), "TILE %02u,%02u",
@@ -597,6 +599,9 @@ static void demo_draw_panel(const demo_state *state)
 
         tac_gfx_draw_rect(328, 139, 136, 7, c->hp_bg);
         bar_w = unit->max_hp > 0u ? (136 * (int)unit->hp) / (int)unit->max_hp : 0;
+        if (bar_w > 136) {
+            bar_w = 136;
+        }
         if (bar_w > 0) {
             tac_gfx_draw_rect(328, 139, bar_w, 7, c->hp_green);
         }
@@ -685,7 +690,7 @@ static void demo_draw(void *user)
     demo_draw_selection(state);
     /* When the cursor rests on the selected unit, the teal selection brackets
        already mark that tile; draw the gold cursor on every other tile. */
-    if (state->field.selected == TAC_BF_NO_UNIT ||
+    if (!valid_unit_index(state->field.selected) ||
         state->field.cursor_x != state->units[state->field.selected].x ||
         state->field.cursor_y != state->units[state->field.selected].y) {
         demo_draw_cursor(state);

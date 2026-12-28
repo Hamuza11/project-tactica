@@ -1,8 +1,8 @@
-39:37:698 Core/Config.cpp:1837 I[Config]: Loaded appended config '/tmp/ppsspp-test/psp1000.ini'.
-39:37:730 user_main    D[sceKernel]: HLE/sceKernelMemory.cpp:865 01743a00=sceKernelMaxFreeMemSize()
+23:40:637 Core/Config.cpp:1837 I[Config]: Loaded appended config '/tmp/ppsspp-test/psp1000.ini'.
+23:40:751 user_main    D[sceKernel]: HLE/sceKernelMemory.cpp:865 01743a00=sceKernelMaxFreeMemSize()
 [boot] Project Tactica 0.2.0-m1 starting
 [boot] Project Tactica 0.2.0-m1 (PSP-1000 baseline, 480x272, 5650 double buffer)
-39:37:734 user_main    D[sceKernel]: HLE/sceKernelMemory.cpp:865 00400000=sceKernelMaxFreeMemSize()
+23:40:754 user_main    D[sceKernel]: HLE/sceKernelMemory.cpp:865 00400000=sceKernelMaxFreeMemSize()
 [mem] kernel free outside newlib heap: total_free=4452352 max_free=4194304 (4096 KiB threshold reserve)
 [mem] newlib sbrk region: size=6560256 free=4888
 [mem] fixed arenas reserved=6553600 bytes (6400 KiB); 4096 KiB safety reserve is not allocated
@@ -34,7 +34,7 @@ Screenshot saved to: /tmp/ppsspp-test/run/shots/select_04_toma_hover.png
 [field] selected Toma (unit 1) at 3,13
 Screenshot saved to: /tmp/ppsspp-test/run/shots/select_05_toma_selected.png
 [field] released Toma at 3,13
-39:37:991 user_main    D[sceKernel]: HLE/sceKernel.cpp:590 KO 288: MemoryPart "heap_block": MemPart: 0883c600 - 09b80000	size: 01343a00
-39:37:991 user_main    I[sceKernel]: HLE/sceKernel.cpp:204 Shutting down kernel - 30 kernel objects alive
+23:40:972 user_main    D[sceKernel]: HLE/sceKernel.cpp:590 KO 288: MemoryPart "heap_block": MemPart: 0883c600 - 09b80000	size: 01343a00
+23:40:972 user_main    I[sceKernel]: HLE/sceKernel.cpp:204 Shutting down kernel - 30 kernel objects alive
 Screenshot saved to: /tmp/ppsspp-test/run/shots/select_06_deselected.png
 TIMEOUT (emulated)
